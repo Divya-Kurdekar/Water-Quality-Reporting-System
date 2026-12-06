@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_language == 'kn' %}
+            ನೀರಿನ ದೂರು ಸಲ್ಲಿಸಿ - Water Quality Reporting System
+        {% else %}
+            Report Water Complaint - Water Quality Reporting System
+        {% endif %}
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #243447;
+        }
+
+        header {
+            background: #07569b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 21px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff22;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h1 {
+            color: #07569b;
+            margin-bottom: 9px;
+            font-size: 27px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #0000000d;
+        }
+
+        .section-title {
+            color: #07569b;
+            font-size: 18px;
+            margin: 22px 0 17px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        label span {
+            color: #dc2626;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0875c1;
+            box-shadow: 0 0 0 2px #0875c122;
+        }
+
+        input[readonly] {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        select:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .flash-message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .flash-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .flash-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn, .cancel-btn {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: #07569b;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #06447b;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            header {
+                padding: 16px 5%;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h2>💧 Water Quality Reporting System</h2>
+
+    <div class="header-right">
+
+        <a href="{{ url_for('citizen_dashboard') }}">
+            {% if current_language == 'kn' %}
+                ← ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+            {% else %}
+                ← Dashboard
+            {% endif %}
+        </a>
+
+        <select
+            class="language-select"
+            id="language"
+            aria-label="Select language"
+            data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+            onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+            {% for code, language in supported_languages.items() %}
+                <option value="{{ code }}"
+                    {% if current_language == code %}selected{% endif %}>
+                    {{ language }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <h1>
+            {% if current_language == 'kn' %}
+                ನೀರಿನ ಗುಣಮಟ್ಟದ ದೂರು ಸಲ್ಲಿಸಿ
+            {% else %}
+                Report Water Quality Complaint
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if current_language == 'kn' %}
+                ನಿಮ್ಮ ಗ್ರಾಮ ಅಥವಾ ವಾರ್ಡ್‌ನ ಕುಡಿಯುವ ನೀರಿನ ಮಾಲಿನ್ಯ
+                ಅಥವಾ ನೀರಿನ ಸಮಸ್ಯೆಗಳನ್ನು ವರದಿ ಮಾಡಲು ಈ ಫಾರ್ಮ್ ಬಳಸಿ.
+            {% else %}
+                Use this form to report drinking water contamination
+                or problems in your village or ward.
+            {% endif %}
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message
+                    {% if category == 'error' %}flash-error{% else %}flash-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <form method="POST"
+              action="{{ url_for('report_complaint') }}"
+              enctype="multipart/form-data"
+              id="complaintForm">
+
+
+            <!-- LOCATION DETAILS -->
+
+            <h3 class="section-title">
+                {% if current_language == 'kn' %}
+                    1. ಸ್ಥಳದ ವಿವರಗಳು
+                {% else %}
+                    1. Location Details
+                {% endif %}
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="state_name">
+                        {% if current_language == 'kn' %}ರಾಜ್ಯ{% else %}State{% endif %}
+                    </label>
+
+                    <input type="text"
+                           id="state_name"
+                           name="state_name"
+                           value="Karnataka"
+                           readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="district_code">
+                        {% if current_language == 'kn' %}ಜಿಲ್ಲೆ{% else %}District{% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <select id="district_code"
+                            name="district_code"
+                            required>
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                            {% else %}
+                                Select District
+                            {% endif %}
+                        </option>
+
+                    </select>
+
+                    <input type="hidden"
+                           id="district_name"
+                           name="district_name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="taluk_code">
+                        {% if current_language == 'kn' %}ತಾಲ್ಲೂಕು{% else %}Taluk{% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <select id="taluk_code"
+                            name="taluk_code"
+                            required
+                            disabled>
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                ಮೊದಲು ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                            {% else %}
+                                Select a district first
+                            {% endif %}
+                        </option>
+
+                    </select>
+
+                    <input type="hidden"
+                           id="taluk_name"
+                           name="taluk_name">
+
+                </div>
+
+
+                <!-- VILLAGE DROPDOWN -->
+
+                <div class="form-group">
+
+                    <label for="village_code">
+                        {% if current_language == 'kn' %}
+                            ಗ್ರಾಮದ ಹೆಸರು
+                        {% else %}
+                            Village Name
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <select id="village_code"
+                            name="village_code"
+                            required
+                            disabled>
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                            {% else %}
+                                Select a taluk first
+                            {% endif %}
+                        </option>
+
+                    </select>
+
+                    <input type="hidden"
+                           id="village_name"
+                           name="village_name">
+
+                    <span class="help-text">
+                        {% if current_language == 'kn' %}
+                            ಆಯ್ಕೆ ಮಾಡಿದ ತಾಲ್ಲೂಕಿನ ಗ್ರಾಮಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.
+                        {% else %}
+                            Villages belonging to the selected taluk will appear here.
+                        {% endif %}
+                    </span>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="ward_name">
+                        {% if current_language == 'kn' %}
+                            ವಾರ್ಡ್ ಸಂಖ್ಯೆ / ಹೆಸರು
+                        {% else %}
+                            Ward Number / Name
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="ward_name"
+                           name="ward_name"
+                           placeholder="{% if current_language == 'kn' %}ಉದಾಹರಣೆ: ವಾರ್ಡ್ 1{% else %}Example: Ward 1{% endif %}"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="location">
+                        {% if current_language == 'kn' %}
+                            ದೂರಿನ ನಿಖರ ಸ್ಥಳ / ಗುರುತಿನ ಸ್ಥಳ
+                        {% else %}
+                            Exact Complaint Location / Landmark
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="location"
+                           name="location"
+                           placeholder="{% if current_language == 'kn' %}ಬೀದಿ, ಪ್ರದೇಶ ಅಥವಾ ಗುರುತಿನ ಸ್ಥಳವನ್ನು ನಮೂದಿಸಿ{% else %}Enter street, area or landmark{% endif %}"
+                           maxlength="250"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- WATER SOURCE DETAILS -->
+
+            <h3 class="section-title">
+                {% if current_language == 'kn' %}
+                    2. ನೀರಿನ ಮೂಲದ ವಿವರಗಳು
+                {% else %}
+                    2. Water Source Details
+                {% endif %}
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="source_name">
+                        {% if current_language == 'kn' %}
+                            ನೀರಿನ ಮೂಲದ ಹೆಸರು
+                        {% else %}
+                            Water Source Name
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="source_name"
+                           name="source_name"
+                           placeholder="{% if current_language == 'kn' %}ಉದಾಹರಣೆ: ಗ್ರಾಮದ ಮುಖ್ಯ ನೀರಿನ ಟ್ಯಾಂಕ್{% else %}Example: Main Village Tank{% endif %}"
+                           maxlength="150"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="source_type">
+                        {% if current_language == 'kn' %}
+                            ನೀರಿನ ಮೂಲದ ಪ್ರಕಾರ
+                        {% else %}
+                            Water Source Type
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <select id="source_type"
+                            name="source_type"
+                            required>
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                ನೀರಿನ ಮೂಲದ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                            {% else %}
+                                Select source type
+                            {% endif %}
+                        </option>
+
+                        <option value="Borewell">
+                            {% if current_language == 'kn' %}ಬೋರ್‌ವೆಲ್{% else %}Borewell{% endif %}
+                        </option>
+
+                        <option value="Public Tap">
+                            {% if current_language == 'kn' %}ಸಾರ್ವಜನಿಕ ನಲ್ಲೆ{% else %}Public Tap{% endif %}
+                        </option>
+
+                        <option value="Water Tank">
+                            {% if current_language == 'kn' %}ನೀರಿನ ಟ್ಯಾಂಕ್{% else %}Water Tank{% endif %}
+                        </option>
+
+                        <option value="Open Well">
+                            {% if current_language == 'kn' %}ತೆರೆದ ಬಾವಿ{% else %}Open Well{% endif %}
+                        </option>
+
+                        <option value="River">
+                            {% if current_language == 'kn' %}ನದಿ{% else %}River{% endif %}
+                        </option>
+
+                        <option value="Pond">
+                            {% if current_language == 'kn' %}ಕೆರೆ{% else %}Pond{% endif %}
+                        </option>
+
+                        <option value="Pipeline">
+                            {% if current_language == 'kn' %}ನೀರಿನ ಪೈಪ್‌ಲೈನ್{% else %}Pipeline{% endif %}
+                        </option>
+
+                        <option value="Hand Pump">
+                            {% if current_language == 'kn' %}ಕೈ ಪಂಪ್{% else %}Hand Pump{% endif %}
+                        </option>
+
+                        <option value="Other">
+                            {% if current_language == 'kn' %}ಇತರೆ{% else %}Other{% endif %}
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPLAINT INFORMATION -->
+
+            <h3 class="section-title">
+                {% if current_language == 'kn' %}
+                    3. ದೂರಿನ ಮಾಹಿತಿ
+                {% else %}
+                    3. Complaint Information
+                {% endif %}
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="issue_type">
+                        {% if current_language == 'kn' %}
+                            ನೀರಿನ ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ
+                        {% else %}
+                            Type of Water Issue
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <select id="issue_type"
+                            name="issue_type"
+                            required>
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                ಸಮಸ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                            {% else %}
+                                Select an issue
+                            {% endif %}
+                        </option>
+
+                        <option value="Bad Smell">
+                            {% if current_language == 'kn' %}ಕೆಟ್ಟ ವಾಸನೆ{% else %}Bad Smell{% endif %}
+                        </option>
+
+                        <option value="Unusual Colour">
+                            {% if current_language == 'kn' %}ಅಸಹಜ ಬಣ್ಣ{% else %}Unusual Colour{% endif %}
+                        </option>
+
+                        <option value="Dirty Water">
+                            {% if current_language == 'kn' %}ಕೊಳಕು ನೀರು{% else %}Dirty Water{% endif %}
+                        </option>
+
+                        <option value="Visible Particles">
+                            {% if current_language == 'kn' %}ನೀರಿನಲ್ಲಿ ಕಾಣುವ ಕಣಗಳು{% else %}Visible Particles{% endif %}
+                        </option>
+
+                        <option value="Water Leakage">
+                            {% if current_language == 'kn' %}ನೀರಿನ ಸೋರಿಕೆ{% else %}Water Leakage{% endif %}
+                        </option>
+
+                        <option value="Low Water Supply">
+                            {% if current_language == 'kn' %}ಕಡಿಮೆ ನೀರು ಸರಬರಾಜು{% else %}Low Water Supply{% endif %}
+                        </option>
+
+                        <option value="Suspected Contamination">
+                            {% if current_language == 'kn' %}ನೀರಿನ ಮಾಲಿನ್ಯದ ಅನುಮಾನ{% else %}Suspected Contamination{% endif %}
+                        </option>
+
+                        <option value="Other">
+                            {% if current_language == 'kn' %}ಇತರೆ{% else %}Other{% endif %}
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="description">
+                        {% if current_language == 'kn' %}
+                            ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ
+                        {% else %}
+                            Describe the Problem
+                        {% endif %}
+                        <span>*</span>
+                    </label>
+
+                    <textarea id="description"
+                              name="description"
+                              placeholder="{% if current_language == 'kn' %}ಸಮಸ್ಯೆ ಯಾವಾಗ ಪ್ರಾರಂಭವಾಯಿತು ಮತ್ತು ನೀವು ಏನು ಗಮನಿಸಿದ್ದೀರಿ ಎಂಬುದನ್ನು ವಿವರಿಸಿ...{% else %}Explain when the problem started and what you observed...{% endif %}"
+                              minlength="10"
+                              maxlength="2000"
+                              required></textarea>
+
+                    <span class="help-text">
+                        {% if current_language == 'kn' %}
+                            ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳನ್ನು ನಮೂದಿಸಿ.
+                        {% else %}
+                            Minimum 10 characters.
+                        {% endif %}
+                    </span>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="photo">
+                        {% if current_language == 'kn' %}
+                            ದೂರಿನ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (ಐಚ್ಛಿಕ)
+                        {% else %}
+                            Upload Complaint Photo (Optional)
+                        {% endif %}
+                    </label>
+
+                    <input type="file"
+                           id="photo"
+                           name="photo"
+                           accept=".png,.jpg,.jpeg,.webp">
+
+                    <span class="help-text">
+                        {% if current_language == 'kn' %}
+                            ಅನುಮತಿಸಲಾದ ಫೈಲ್‌ಗಳು: PNG, JPG, JPEG, WEBP.
+                            ಗರಿಷ್ಠ ಗಾತ್ರ: 5 MB.
+                        {% else %}
+                            Accepted formats: PNG, JPG, JPEG, WEBP.
+                            Maximum size: 5 MB.
+                        {% endif %}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM ACTIONS -->
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="submit-btn"
+                        id="submitButton">
+
+                    {% if current_language == 'kn' %}
+                        ದೂರನ್ನು ಸಲ್ಲಿಸಿ
+                    {% else %}
+                        Submit Complaint
+                    {% endif %}
+
+                </button>
+
+                <a href="{{ url_for('citizen_dashboard') }}"
+                   class="cancel-btn">
+
+                    {% if current_language == 'kn' %}
+                        ರದ್ದುಮಾಡಿ
+                    {% else %}
+                        Cancel
+                    {% endif %}
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<footer>
+    {% if current_language == 'kn' %}
+        © 2026 ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ. ಶೈಕ್ಷಣಿಕ ಯೋಜನೆಯ ಪ್ರಾತ್ಯಕ್ಷಿಕೆ.
+    {% else %}
+        © 2026 Water Quality Reporting System. Academic Project Demonstration.
+    {% endif %}
+</footer>
+
+
+<script>
+
+    const districtSelect = document.getElementById("district_code");
+    const talukSelect = document.getElementById("taluk_code");
+    const villageSelect = document.getElementById("village_code");
+
+    const districtNameInput = document.getElementById("district_name");
+    const talukNameInput = document.getElementById("taluk_name");
+    const villageNameInput = document.getElementById("village_name");
+
+    const complaintForm = document.getElementById("complaintForm");
+
+    const isKannada = "{{ current_language }}" === "kn";
+
+    const districtPlaceholder = isKannada
+        ? "ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+        : "Select District";
+
+    const talukPlaceholder = isKannada
+        ? "ಮೊದಲು ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+        : "Select a district first";
+
+    const villagePlaceholder = isKannada
+        ? "ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+        : "Select a taluk first";
+
+    const talukSelectText = isKannada
+        ? "ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+        : "Select Taluk";
+
+    const villageSelectText = isKannada
+        ? "ಗ್ರಾಮವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+        : "Select Village";
+
+    const loadingText = isKannada
+        ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
+        : "Loading...";
+
+    const noTaluksText = isKannada
+        ? "ತಾಲ್ಲೂಕುಗಳು ಲಭ್ಯವಿಲ್ಲ"
+        : "No taluks available";
+
+    const noVillagesText = isKannada
+        ? "ಗ್ರಾಮಗಳು ಲಭ್ಯವಿಲ್ಲ"
+        : "No villages available";
+
+    const loadErrorText = isKannada
+        ? "ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+        : "Unable to load data. Please try again.";
+
+
+    // Add a default option to a dropdown.
+    function setDefaultOption(selectElement, text) {
+
+        selectElement.innerHTML = "";
+
+        const option = document.createElement("option");
+
+        option.value = "";
+        option.textContent = text;
+
+        selectElement.appendChild(option);
+
+    }
+
+
+    // Load all Karnataka districts.
+    async function loadDistricts() {
+
+        districtSelect.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                "/api/karnataka/districts"
+            );
+
+            if (!response.ok) {
+                throw new Error("District request failed");
+            }
+
+            const data = await response.json();
+
+            setDefaultOption(
+                districtSelect,
+                districtPlaceholder
+            );
+
+            data.districts.forEach(function(district) {
+
+                const option = document.createElement("option");
+
+                option.value = district.district_code;
+                option.textContent = district.district_name;
+
+                districtSelect.appendChild(option);
+
+            });
+
+            districtSelect.disabled = false;
+
+        } catch (error) {
+
+            setDefaultOption(
+                districtSelect,
+                loadErrorText
+            );
+
+            console.error(
+                "District loading error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // When district changes, load its taluks.
+    districtSelect.addEventListener(
+        "change",
+        async function() {
+
+            const districtCode = this.value;
+
+            districtNameInput.value = "";
+            talukNameInput.value = "";
+            villageNameInput.value = "";
+
+            setDefaultOption(
+                talukSelect,
+                districtCode ? loadingText : talukPlaceholder
+            );
+
+            setDefaultOption(
+                villageSelect,
+                villagePlaceholder
+            );
+
+            talukSelect.disabled = true;
+            villageSelect.disabled = true;
+
+            if (!districtCode) {
+                return;
+            }
+
+            const selectedDistrict =
+                districtSelect.options[
+                    districtSelect.selectedIndex
+                ];
+
+            districtNameInput.value =
+                selectedDistrict.textContent;
+
+            try {
+
+                const response = await fetch(
+                    "/api/karnataka/taluks/"
+                    + encodeURIComponent(districtCode)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Taluk request failed");
+                }
+
+                const data = await response.json();
+
+                setDefaultOption(
+                    talukSelect,
+                    talukSelectText
+                );
+
+                if (!data.taluks || data.taluks.length === 0) {
+
+                    setDefaultOption(
+                        talukSelect,
+                        noTaluksText
+                    );
+
+                    return;
+                }
+
+                data.taluks.forEach(function(taluk) {
+
+                    const option = document.createElement("option");
+
+                    option.value = taluk.subdistrict_code;
+                    option.textContent = taluk.subdistrict_name;
+
+                    talukSelect.appendChild(option);
+
+                });
+
+                talukSelect.disabled = false;
+
+            } catch (error) {
+
+                setDefaultOption(
+                    talukSelect,
+                    loadErrorText
+                );
+
+                console.error(
+                    "Taluk loading error:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+
+    // When taluk changes, load its villages.
+    talukSelect.addEventListener(
+        "change",
+        async function() {
+
+            const talukCode = this.value;
+
+            talukNameInput.value = "";
+            villageNameInput.value = "";
+
+            setDefaultOption(
+                villageSelect,
+                talukCode ? loadingText : villagePlaceholder
+            );
+
+            villageSelect.disabled = true;
+
+            if (!talukCode) {
+                return;
+            }
+
+            const selectedTaluk =
+                talukSelect.options[
+                    talukSelect.selectedIndex
+                ];
+
+            talukNameInput.value =
+                selectedTaluk.textContent;
+
+            try {
+
+                const response = await fetch(
+                    "/api/karnataka/villages/"
+                    + encodeURIComponent(talukCode)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Village request failed");
+                }
+
+                const data = await response.json();
+
+                setDefaultOption(
+                    villageSelect,
+                    villageSelectText
+                );
+
+                if (!data.villages || data.villages.length === 0) {
+
+                    setDefaultOption(
+                        villageSelect,
+                        noVillagesText
+                    );
+
+                    return;
+                }
+
+                data.villages.forEach(function(village) {
+
+                    const option = document.createElement("option");
+
+                    option.value = village.village_code;
+                    option.textContent = village.village_name;
+
+                    villageSelect.appendChild(option);
+
+                });
+
+                villageSelect.disabled = false;
+
+            } catch (error) {
+
+                setDefaultOption(
+                    villageSelect,
+                    loadErrorText
+                );
+
+                console.error(
+                    "Village loading error:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+
+    // Store the selected village name in the hidden input.
+    villageSelect.addEventListener(
+        "change",
+        function() {
+
+            if (this.value) {
+
+                const selectedVillage =
+                    this.options[this.selectedIndex];
+
+                villageNameInput.value =
+                    selectedVillage.textContent;
+
+            } else {
+
+                villageNameInput.value = "";
+
+            }
+
+        }
+    );
+
+
+    // Validate location dropdowns before submission.
+    complaintForm.addEventListener(
+        "submit",
+        function(event) {
+
+            if (
+                !districtSelect.value
+                || !talukSelect.value
+                || !villageSelect.value
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    isKannada
+                        ? "ದಯವಿಟ್ಟು ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು ಮತ್ತು ಗ್ರಾಮವನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+                        : "Please select district, taluk and village."
+                );
+
+                return;
+            }
+
+            if (!villageNameInput.value) {
+
+                event.preventDefault();
+
+                alert(
+                    isKannada
+                        ? "ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಗ್ರಾಮವನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+                        : "Please select a valid village."
+                );
+
+            }
+
+        }
+    );
+
+
+    // Load districts when the page opens.
+    loadDistricts();
+
+</script>
+
+</body>
+</html>

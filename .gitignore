@@ -1,0 +1,21 @@
+
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+instance/
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+
+# Backup files and folders
+AquaCare_backup/
+app_backup.py
+app copy.py
+static/qrcodes/
+change_role.py
+check_users.py
+promote_admin.py
+reset_officer.py

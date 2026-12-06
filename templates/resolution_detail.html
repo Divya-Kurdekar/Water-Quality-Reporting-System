@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="{{ 'kn' if session.get('language', 'en') == 'kn' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ 'ಪರಿಹಾರದ ವಿವರಗಳು' if session.get('language', 'en') == 'kn' else 'Resolution Details' }} | AquaCare
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f7f8;
+            color: #263746;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #087f8c;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            color: #087f8c;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: #087f8c;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #d8f5e5;
+            color: #087a43;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .detail {
+            padding: 14px 0;
+            border-bottom: 1px solid #e8eeee;
+            line-height: 1.6;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail strong {
+            display: block;
+            color: #536773;
+            margin-bottom: 5px;
+        }
+
+        .remarks {
+            background: #eaf8f9;
+            border-left: 4px solid #087f8c;
+            padding: 18px;
+            border-radius: 7px;
+            line-height: 1.7;
+        }
+
+        .test-result {
+            padding: 12px;
+            border-radius: 8px;
+            background: #f1f7f8;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .note {
+            color: #657580;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #087f8c;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .back:hover {
+            background: #05636d;
+        }
+
+        .not-found {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #657580;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            header h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>AquaCare</h2>
+
+    <a href="{{ url_for('home') }}">
+        {{ 'ಮುಖಪುಟ' if session.get('language', 'en') == 'kn' else 'Home' }}
+    </a>
+</header>
+
+<div class="container">
+
+    {% if complaint %}
+
+        <div class="card">
+
+            <h1>
+                {{ 'ಪರಿಹಾರದ ವಿವರಗಳು' if session.get('language', 'en') == 'kn' else 'Resolution Details' }}
+            </h1>
+
+            <p>
+                {{ 'ಈ ದೂರಿನ ಪರಿಹಾರದ ಮಾಹಿತಿಯನ್ನು ಕೆಳಗೆ ವೀಕ್ಷಿಸಿ.' if session.get('language', 'en') == 'kn' else 'View the resolution information for this complaint below.' }}
+            </p>
+
+            <span class="status">
+                ✓ {{ 'ಪರಿಹರಿಸಲಾಗಿದೆ' if session.get('language', 'en') == 'kn' else 'Resolved' }}
+            </span>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ದೂರು ಸಂಖ್ಯೆ' if session.get('language', 'en') == 'kn' else 'Complaint Number' }}
+                </strong>
+                {{ complaint['complaint_number'] }}
+            </div>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ' if session.get('language', 'en') == 'kn' else 'Issue Type' }}
+                </strong>
+                {{ complaint['issue_type'] }}
+            </div>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ನೀರಿನ ಮೂಲ' if session.get('language', 'en') == 'kn' else 'Water Source' }}
+                </strong>
+                {{ complaint['source_name'] or 'N/A' }}
+            </div>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ಗ್ರಾಮ' if session.get('language', 'en') == 'kn' else 'Village' }}
+                </strong>
+                {{ complaint['village_name'] or 'N/A' }}
+            </div>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ವಾರ್ಡ್' if session.get('language', 'en') == 'kn' else 'Ward' }}
+                </strong>
+                {{ complaint['ward_name'] or 'N/A' }}
+            </div>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ಸ್ಥಳ' if session.get('language', 'en') == 'kn' else 'Location' }}
+                </strong>
+                {{ complaint['location'] or 'N/A' }}
+            </div>
+
+            <div class="detail">
+                <strong>
+                    {{ 'ಪರಿಹರಿಸಿದ ದಿನಾಂಕ' if session.get('language', 'en') == 'kn' else 'Resolution Date' }}
+                </strong>
+                {{ complaint['resolved_at'] or 'N/A' }}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                {{ 'ಪರಿಹಾರದ ವರದಿ' if session.get('language', 'en') == 'kn' else 'Resolution Report' }}
+            </h3>
+
+            <div class="remarks">
+                {{ complaint['resolution_remarks'] or ('ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳಿಲ್ಲ.' if session.get('language', 'en') == 'kn' else 'No resolution remarks provided.') }}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                {{ 'ನೀರಿನ ಗುಣಮಟ್ಟದ ಪರೀಕ್ಷೆ' if session.get('language', 'en') == 'kn' else 'Water Quality Test' }}
+            </h3>
+
+            {% if water_test %}
+
+                <p>
+                    {{ 'ಪರಿಹಾರದ ನಂತರದ ಪರೀಕ್ಷೆಯ ವಿವರಗಳು:' if session.get('language', 'en') == 'kn' else 'Available follow-up test details:' }}
+                </p>
+
+                <div class="test-result">
+
+                    <p><strong>pH:</strong> {{ water_test['ph_value'] }}</p>
+
+                    <p><strong>TDS:</strong> {{ water_test['tds'] }}</p>
+
+                    <p><strong>Turbidity:</strong> {{ water_test['turbidity'] }}</p>
+
+                    <p><strong>Chlorine:</strong> {{ water_test['chlorine'] }}</p>
+
+                    <p><strong>Assessment:</strong> {{ water_test['result'] }}</p>
+
+                    <p><strong>Tested At:</strong> {{ water_test['tested_at'] }}</p>
+
+                    {% if water_test['remarks'] %}
+                        <p><strong>Test Remarks:</strong> {{ water_test['remarks'] }}</p>
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    {{ 'ಪರಿಹಾರದ ನಂತರದ ನೀರಿನ ಪರೀಕ್ಷೆಯ ಮಾಹಿತಿ ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ.' if session.get('language', 'en') == 'kn' else 'No follow-up water test information is currently available.' }}
+                </p>
+
+            {% endif %}
+
+            <p class="note">
+                {{ 'ದೂರು ಪರಿಹರಿಸಲಾಗಿದೆ ಎಂಬುದರಿಂದ ಮಾತ್ರ ನೀರು ಕುಡಿಯಲು ಸುರಕ್ಷಿತವಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಲಾಗುವುದಿಲ್ಲ. ಇತ್ತೀಚಿನ ನೀರಿನ ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ.' if session.get('language', 'en') == 'kn' else 'A complaint marked resolved does not by itself confirm that the water is safe to drink. Please check the latest water test results.' }}
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="card not-found">
+
+            <h1>
+                {{ 'ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ' if session.get('language', 'en') == 'kn' else 'Details Not Available' }}
+            </h1>
+
+            <p>
+                {{ 'ಈ ದೂರು ಕಂಡುಬಂದಿಲ್ಲ ಅಥವಾ ಇನ್ನೂ ಪರಿಹರಿಸಲಾಗಿಲ್ಲ.' if session.get('language', 'en') == 'kn' else 'This complaint was not found or has not yet been resolved.' }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← {{ 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ' if session.get('language', 'en') == 'kn' else 'Back to Home' }}
+    </a>
+
+</div>
+
+<footer>
+    © 2026 AquaCare – Water Quality Reporting System
+</footer>
+
+</body>
+</html>

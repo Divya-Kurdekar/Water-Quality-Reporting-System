@@ -1,0 +1,2484 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_language|default('en') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaCare - Water Quality Reporting System for a Village / Ward</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        :root {
+            --navy: #12365a;
+            --blue: #174f80;
+            --blue-dark: #103b63;
+            --teal: #087e91;
+            --teal-light: #e8f5f6;
+            --text: #263746;
+            --muted: #647587;
+            --background: #f3f6fa;
+            --white: #ffffff;
+            --border: #dce5ee;
+            --green: #247548;
+            --red: #b42318;
+            --gold: #d8a83e;
+            --shadow: 0 3px 14px rgba(20, 48, 75, .07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, select {
+            font: inherit;
+        }
+
+        /* HEADER */
+
+        .official-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1450px;
+            margin: auto;
+            padding: 18px 4%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .department-symbol {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--teal-light);
+            color: var(--teal);
+            font-size: 29px;
+        }
+
+        .department-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .department-info h1 {
+            color: var(--navy);
+            font-size: clamp(15px, 1.65vw, 21px);
+            font-weight: 750;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
+        .department-info p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            margin-left: auto;
+            text-align: right;
+            color: var(--muted);
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .header-right strong {
+            display: block;
+            color: var(--teal);
+            font-size: 13px;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+        }
+
+        .nav-inner {
+            max-width: 1450px;
+            margin: auto;
+            padding: 0 5%;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .nav-brand {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links > a {
+            color: #edf3f9;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 16px 0;
+            transition: .2s;
+        }
+
+        .nav-links > a:hover {
+            color: #8ee0e5;
+        }
+
+        .language-selector select {
+            background: white;
+            color: var(--navy);
+            border: 1px solid #cbd6e2;
+            border-radius: 5px;
+            padding: 7px 9px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-login {
+            background: var(--teal);
+            color: white !important;
+            padding: 8px 14px !important;
+            border-radius: 5px;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .flash-message {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            font-size: 14px;
+        }
+
+        .flash-message.success {
+            background: #e7f5eb;
+            color: #21643c;
+            border-color: #c8e6d1;
+        }
+
+        .flash-message.error,
+        .flash-message.danger {
+            background: #fcebea;
+            color: #a12b25;
+            border-color: #f3cdca;
+        }
+
+        .flash-message.warning {
+            background: #fff5dc;
+            color: #8a6111;
+            border-color: #f1dfad;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(115deg, #12365a, #176b83);
+            border-bottom: 4px solid var(--teal);
+            padding: 72px 7%;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #a8e8e9;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: clamp(30px, 4vw, 45px);
+            line-height: 1.25;
+            max-width: 850px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: #9de3e5;
+        }
+
+        .hero p {
+            color: #e4edf5;
+            max-width: 760px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 21px;
+            border-radius: 5px;
+            font-weight: 650;
+            font-size: 13px;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            opacity: .92;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: var(--navy);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 52px;
+            height: 3px;
+            background: var(--teal);
+            margin: 12px auto;
+            border-radius: 5px;
+        }
+
+        .section-intro {
+            color: var(--muted);
+            max-width: 760px;
+            margin: 0 auto 30px;
+            font-size: 14px;
+        }
+
+        /* STATISTICS */
+
+        .statistics {
+            max-width: 1250px;
+            margin: -25px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px 16px;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--teal);
+            border-radius: 7px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            font-size: 26px;
+        }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: 750;
+            color: var(--blue);
+            margin: 5px 0;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* SERVICES */
+
+        #services, #features, #contact, #how-it-works {
+            background: white;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 17px;
+            text-align: left;
+        }
+
+        .service-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            border-left: 4px solid var(--teal);
+            transition: .2s;
+        }
+
+        .service-card:hover,
+        .feature-card:hover,
+        .login-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .service-icon {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .service-card h3 {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 62px;
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* WATER QUALITY */
+
+        #water-quality, #resolved-complaints {
+            background: #f3f6fa;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .test-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .test-header {
+            background: #eaf5f7;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .test-header h3 {
+            color: var(--navy);
+            font-size: 16px;
+        }
+
+        .test-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .test-body {
+            padding: 18px;
+        }
+
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .measurement {
+            padding: 12px;
+            background: #f7f9fb;
+            border: 1px solid #e3e9ef;
+            border-radius: 5px;
+        }
+
+        .measurement span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .measurement strong {
+            display: block;
+            color: var(--navy);
+            font-size: 18px;
+            margin-top: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .safe {
+            background: #e3f3e8;
+            color: #21643c;
+        }
+
+        .unsafe {
+            background: #fce8e6;
+            color: #a12b25;
+        }
+
+        .testing {
+            background: #fff3d6;
+            color: #8a6111;
+        }
+
+        .test-date {
+            margin-top: 11px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .remarks {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #506276;
+            overflow-wrap: anywhere;
+        }
+
+        /* VIEW ALL BUTTON */
+
+        .view-all-container {
+            margin-top: 27px;
+            text-align: center;
+        }
+
+        .view-all-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--teal);
+            color: white;
+            border: 1px solid var(--teal);
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 650;
+            transition: .2s;
+        }
+
+        .view-all-btn:hover {
+            background: #066575;
+        }
+
+        /* WATER SOURCES */
+
+        #sources, #ward-monitoring {
+            background: white;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 17px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .source-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid #43816b;
+            border-radius: 7px;
+            padding: 20px;
+        }
+
+        .source-icon {
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .source-card h3 {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .source-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        /* RESOLVED COMPLAINTS */
+
+        .resolved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .resolved-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--green);
+            border-radius: 7px;
+            padding: 20px;
+        }
+
+        .resolved-card h3 {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .resolved-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .resolved-status {
+            display: inline-block;
+            background: #e3f3e8;
+            color: #21643c;
+            padding: 5px 11px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .resolution-button {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .resolution-button:hover {
+            background: var(--navy);
+        }
+
+        /* WARD MONITORING */
+
+        .ward-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 17px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .ward-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 20px;
+        }
+
+        .ward-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .ward-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* LOGIN PORTALS */
+
+        #login, #about {
+            background: #f3f6fa;
+        }
+
+        .login-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .login-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--teal);
+            padding: 25px 20px;
+            border-radius: 7px;
+            transition: .2s;
+        }
+
+        .login-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .login-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .login-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .login-btn {
+            display: block;
+            padding: 10px;
+            margin-top: 18px;
+            color: white;
+            font-size: 13px;
+            font-weight: 650;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .citizen-btn { background: #17649a; }
+        .admin-btn { background: #234d80; }
+        .officer-btn { background: #26765e; }
+
+        /* FEATURES */
+
+        .feature-grid, .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 17px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--teal);
+            padding: 21px;
+            border-radius: 7px;
+            text-align: left;
+            transition: .2s;
+        }
+
+        .feature-icon {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ABOUT */
+
+        .about-text {
+            max-width: 900px;
+            margin: auto;
+            color: #526477;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps-grid .feature-card {
+            border-top-color: var(--teal);
+            text-align: center;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .contact-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 22px;
+        }
+
+        .contact-card h3 {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            padding: 32px 20px;
+            border: 1px dashed #b9c8d7;
+            border-radius: 7px;
+            color: var(--muted);
+            margin-top: 22px;
+        }
+
+        .empty-state h3 {
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            margin: 40px 7%;
+            padding: 38px 25px;
+            background: linear-gradient(110deg, #12365a, #176b83);
+            border-left: 5px solid var(--teal);
+            text-align: center;
+            border-radius: 7px;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 25px;
+        }
+
+        .cta p {
+            color: #e0eaf3;
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102f4d;
+            padding: 32px 7%;
+            color: #e3edf6;
+            border-top: 4px solid var(--teal);
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        footer > p {
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 18px 0;
+        }
+
+        .footer-links a {
+            color: #e3edf6;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #8ee0e5;
+        }
+
+        .footer-small {
+            margin-top: 12px;
+            color: #b9cad9;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1050px) {
+            .nav-inner {
+                flex-direction: column;
+                padding: 10px 4%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .nav-links > a {
+                padding: 5px 0;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .header-inner {
+                padding: 14px 18px;
+                gap: 12px;
+            }
+
+            .department-symbol {
+                width: 45px;
+                height: 45px;
+                font-size: 23px;
+            }
+
+            .department-info {
+                flex: 1;
+            }
+
+            .department-info h1 {
+                font-size: 15px;
+                white-space: normal;
+            }
+
+            .department-info p {
+                font-size: 11px;
+            }
+
+            .header-right {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links > a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 48px 22px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+            }
+
+            .section {
+                padding: 42px 18px;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+
+            .statistics {
+                grid-template-columns: 1fr;
+                padding: 0 18px;
+                margin-top: 18px;
+            }
+
+            .cta {
+                margin: 25px 15px;
+                padding: 30px 18px;
+            }
+
+            .measurement-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .view-all-btn {
+                display: block;
+                width: 100%;
+                max-width: 350px;
+                margin: auto;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .department-info h1 {
+                font-size: 14px;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .nav-links > a {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="official-header">
+        <div class="header-inner">
+
+            <div class="department-symbol">💧</div>
+
+            <div class="department-info">
+                <h1>AquaCare - Water Quality Reporting System for a Village / Ward</h1>
+                <p>Village / Ward Water Quality and Citizen Services</p>
+            </div>
+
+            <div class="header-right">
+                <strong>Water Quality Services</strong>
+                Monitoring and Citizen Reporting Portal
+            </div>
+
+        </div>
+    </header>
+
+    <!-- HOMEPAGE DATABASE DATA -->
+
+    {% set total_sources = homepage_data.get('total_sources', 0) %}
+    {% set total_tests = homepage_data.get('total_tests', 0) %}
+    {% set total_complaints = homepage_data.get('total_complaints', 0) %}
+    {% set latest_tests = homepage_data.get('latest_tests', []) %}
+    {% set sources = homepage_data.get('sources', []) %}
+    {% set resolved_complaints = homepage_data.get('resolved_complaints', []) %}
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="nav-inner">
+
+            <a href="{{ url_for('home') }}" class="nav-brand">
+                Water Services
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('home') }}">{{ t('home') }}</a>
+                <a href="#services">{{ t('services') }}</a>
+                <a href="#water-quality">{{ t('water_quality') }}</a>
+
+                <a href="#resolved-complaints">
+                    {% if current_language == 'kn' %}
+                        ಪರಿಹರಿಸಿದ ದೂರುಗಳು
+                    {% else %}
+                        Resolved Complaints
+                    {% endif %}
+                </a>
+
+                <a href="#sources">{{ t('sources') }}</a>
+                <a href="#ward-monitoring">{{ t('wards') }}</a>
+                <a href="#features">{{ t('features') }}</a>
+                <a href="#about">{{ t('about') }}</a>
+                <a href="#contact">{{ t('contact') }}</a>
+
+                <div class="language-selector">
+                    <select
+                        id="language"
+                        aria-label="{{ t('select_language_label') }}"
+                        data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+                        onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+                        {% for code, name in supported_languages.items() %}
+                            <option value="{{ code }}"
+                                {% if current_language == code %}selected{% endif %}>
+                                {{ name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('logout') }}">{{ t('logout') }}</a>
+                {% else %}
+                    <a href="#login" class="nav-login">{{ t('login') }}</a>
+                {% endif %}
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- FLASH MESSAGES -->
+
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-label">
+                {{ t('hero_label') }}
+            </div>
+
+            <h1>
+                {{ t('safe_water') }}<br>
+                <span>{{ t('healthy_communities') }}</span>
+            </h1>
+
+            <p>{{ t('hero_description') }}</p>
+
+            <div class="hero-buttons">
+
+                {% if session.get('user_role') == 'citizen' %}
+
+                    <a href="{{ url_for('report_complaint') }}" class="btn btn-primary">
+                        {{ t('report_water_issue') }}
+                    </a>
+
+                    <a href="{{ url_for('citizen_dashboard') }}" class="btn btn-secondary">
+                        {{ t('my_dashboard') }}
+                    </a>
+
+                {% elif session.get('user_role') == 'admin' %}
+
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">
+                        {{ t('admin_dashboard') }}
+                    </a>
+
+                {% elif session.get('user_role') == 'officer' %}
+
+                    <a href="{{ url_for('officer_dashboard') }}" class="btn btn-primary">
+                        {{ t('officer_dashboard') }}
+                    </a>
+
+                {% else %}
+
+                    <a href="#login" class="btn btn-primary">
+                        {{ t('get_started') }}
+                    </a>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="statistics">
+
+        <div class="stat-card">
+            <div class="stat-icon">🚰</div>
+            <div class="stat-number" id="total-sources">{{ total_sources }}</div>
+            <p>{{ t('registered_sources') }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔬</div>
+            <div class="stat-number" id="total-tests">{{ total_tests }}</div>
+            <p>{{ t('water_tests_recorded') }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-number" id="total-complaints">{{ total_complaints }}</div>
+            <p>{{ t('complaints_received') }}</p>
+        </div>
+
+    </section>
+
+    <!-- PUBLIC SERVICES -->
+
+    <section class="section" id="services">
+
+        <h2 class="section-title">{{ t('our_services') }}</h2>
+        <p class="section-intro">{{ t('services_intro') }}</p>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">💧</div>
+                <h3>{{ t('report_water_problems') }}</h3>
+                <p>{{ t('report_water_problems_desc') }}</p>
+
+                {% if session.get('user_role') == 'citizen' %}
+                    <a href="{{ url_for('report_complaint') }}" class="service-link">
+                        {{ t('report_an_issue') }} →
+                    </a>
+                {% elif not session.get('user_id') %}
+                    <a href="{{ url_for('login', role='citizen') }}" class="service-link">
+                        {{ t('citizen_login') }} →
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>{{ t('track_complaints') }}</h3>
+                <p>{{ t('track_complaints_desc') }}</p>
+
+                {% if session.get('user_role') == 'citizen' %}
+                    <a href="{{ url_for('citizen_dashboard') }}" class="service-link">
+                        {{ t('open_my_dashboard') }} →
+                    </a>
+                {% elif not session.get('user_id') %}
+                    <a href="{{ url_for('login', role='citizen') }}" class="service-link">
+                        {{ t('citizen_login') }} →
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔬</div>
+                <h3>{{ t('water_quality_monitoring') }}</h3>
+                <p>{{ t('water_quality_monitoring_desc') }}</p>
+                <a href="#water-quality" class="service-link">
+                    {{ t('view_test_results') }} →
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚰</div>
+                <h3>{{ t('water_source_information') }}</h3>
+                <p>{{ t('water_source_information_desc') }}</p>
+                <a href="#sources" class="service-link">
+                    {{ t('view_water_sources') }} →
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>{{ t('water_testing_history') }}</h3>
+                <p>{{ t('water_testing_history_desc') }}</p>
+                <a href="#water-quality" class="service-link">
+                    {{ t('view_available_results') }} →
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏘️</div>
+                <h3>{{ t('ward_monitoring') }}</h3>
+                <p>{{ t('ward_monitoring_desc') }}</p>
+                <a href="#ward-monitoring" class="service-link">
+                    {{ t('explore_ward_monitoring') }} →
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📢</div>
+                <h3>{{ t('water_safety_information') }}</h3>
+                <p>{{ t('water_safety_information_desc') }}</p>
+                <a href="#water-quality" class="service-link">
+                    {{ t('view_quality_updates') }} →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LATEST WATER QUALITY RESULTS -->
+
+    <section class="section" id="water-quality">
+
+        <h2 class="section-title">{{ t('latest_water_quality_results') }}</h2>
+        <p class="section-intro">{{ t('latest_results_intro') }}</p>
+
+        <div id="latest-tests-container">
+
+            {% if latest_tests %}
+
+                <div class="test-grid" id="latest-tests-grid">
+
+                    {% for test in latest_tests %}
+
+                        <div class="test-card">
+
+                            <div class="test-header">
+                                <h3>💧 {{ test['source_name'] or t('water_source') }}</h3>
+                                <p>{{ test['source_type'] or t('type_not_specified') }}</p>
+
+                                <p>
+                                    {{ test['village_name'] or t('village_not_specified') }},
+                                    {{ test['ward_name'] or t('ward_not_specified') }}
+                                </p>
+                            </div>
+
+                            <div class="test-body">
+
+                                <div class="measurement-grid">
+
+                                    <div class="measurement">
+                                        <span>{{ t('ph_value_label') }}</span>
+                                        <strong>{{ test['ph_value'] }}</strong>
+                                    </div>
+
+                                    <div class="measurement">
+                                        <span>{{ t('tds_mg') }}</span>
+                                        <strong>{{ test['tds'] }}</strong>
+                                    </div>
+
+                                    <div class="measurement">
+                                        <span>{{ t('turbidity_ntu') }}</span>
+                                        <strong>{{ test['turbidity'] }}</strong>
+                                    </div>
+
+                                    <div class="measurement">
+                                        <span>{{ t('chlorine_mg') }}</span>
+                                        <strong>{{ test['chlorine'] }}</strong>
+                                    </div>
+
+                                </div>
+
+                                {% if test['result'] == 'Safe' %}
+                                    <span class="result-badge safe">
+                                        {{ t('officer_assessment_safe') }}
+                                    </span>
+                                {% elif test['result'] == 'Unsafe' %}
+                                    <span class="result-badge unsafe">
+                                        {{ t('officer_assessment_unsafe') }}
+                                    </span>
+                                {% else %}
+                                    <span class="result-badge testing">
+                                        {{ t('further_testing_required') }}
+                                    </span>
+                                {% endif %}
+
+                                <p class="test-date">
+                                    📅 {{ t('tested_on') }} {{ test['tested_at'] }}
+                                </p>
+
+                                <p class="test-date">
+                                    🧑‍🔬 {{ t('officer') }}
+                                    {{ test['officer_name'] or t('not_specified') }}
+                                </p>
+
+                                {% if test['remarks'] %}
+                                    <p class="remarks">
+                                        <strong>{{ t('remarks') }}:</strong>
+                                        {{ test['remarks'] }}
+                                    </p>
+                                {% endif %}
+
+                            </div>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>{{ t('no_test_records') }}</h3>
+                    <p>{{ t('no_test_records_desc') }}</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="view-all-container">
+            <a href="{{ url_for('all_water_quality_results') }}" class="view-all-btn">
+                {% if current_language == 'kn' %}
+                    ಎಲ್ಲಾ ನೀರಿನ ಗುಣಮಟ್ಟದ ಫಲಿತಾಂಶಗಳನ್ನು ವೀಕ್ಷಿಸಿ →
+                {% else %}
+                    View All Water Quality Results →
+                {% endif %}
+            </a>
+        </div>
+
+        <p style="margin-top:22px;color:#647589;font-size:12px;">
+            <strong>{{ t('note') }}</strong>
+            {{ t('assessment_note') }}
+        </p>
+
+    </section>
+
+    <!-- REGISTERED WATER SOURCES -->
+
+    <section class="section" id="sources">
+
+        <h2 class="section-title">{{ t('registered_water_sources_title') }}</h2>
+        <p class="section-intro">{{ t('registered_sources_intro') }}</p>
+
+        <div id="water-sources-container">
+
+            {% if sources %}
+
+                <div class="source-grid" id="water-sources-grid">
+
+                    {% for source in sources %}
+
+                        <div class="source-card">
+
+                            <div class="source-icon">🚰</div>
+                            <h3>{{ source['source_name'] }}</h3>
+
+                            <p>
+                                <strong>{{ t('type') }}</strong>
+                                {{ source['source_type'] or t('not_specified') }}
+                            </p>
+
+                            <p>
+                                <strong>{{ t('village_label') }}</strong>
+                                {{ source['village_name'] or t('not_specified') }}
+                            </p>
+
+                            <p>
+                                <strong>{{ t('ward_label') }}</strong>
+                                {{ source['ward_name'] or t('not_specified') }}
+                            </p>
+
+                            <p>
+                                <strong>{{ t('location_label') }}</strong>
+                                {{ source['location'] or t('not_specified') }}
+                            </p>
+
+                            <p style="margin-top:10px;color:#247548;">
+                                {{ t('registered_water_source') }}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>{{ t('no_registered_sources') }}</h3>
+                    <p>{{ t('no_registered_sources_desc') }}</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="view-all-container">
+            <a href="{{ url_for('all_water_sources') }}" class="view-all-btn">
+                {% if current_language == 'kn' %}
+                    ಎಲ್ಲಾ ನೀರಿನ ಮೂಲಗಳನ್ನು ವೀಕ್ಷಿಸಿ →
+                {% else %}
+                    View All Registered Water Sources →
+                {% endif %}
+            </a>
+        </div>
+
+    </section>
+
+    <!-- RESOLVED COMPLAINTS -->
+
+    <section class="section" id="resolved-complaints">
+
+        <h2 class="section-title">
+            {% if current_language == 'kn' %}
+                ಪರಿಹರಿಸಲಾದ ನೀರಿನ ದೂರುಗಳು
+            {% else %}
+                Resolved Water Complaints
+            {% endif %}
+        </h2>
+
+        <p class="section-intro">
+            {% if current_language == 'kn' %}
+                ಅಧಿಕಾರಿಗಳು ಪರಿಹರಿಸಿದ ನೀರಿನ ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಅವುಗಳ ಪರಿಹಾರದ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ.
+            {% else %}
+                View water problems resolved by authorities and read their resolution details.
+            {% endif %}
+        </p>
+
+        <div id="resolved-complaints-container">
+
+            {% if resolved_complaints %}
+
+                <div class="resolved-grid">
+
+                    {% for complaint in resolved_complaints %}
+
+                        <div class="resolved-card">
+
+                            <h3>✅ {{ complaint['complaint_number'] }}</h3>
+
+                            <p>
+                                <strong>
+                                    {% if current_language == 'kn' %}
+                                        ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ:
+                                    {% else %}
+                                        Issue Type:
+                                    {% endif %}
+                                </strong>
+                                {{ complaint['issue_type'] }}
+                            </p>
+
+                            <p>
+                                <strong>
+                                    {% if current_language == 'kn' %}
+                                        ಗ್ರಾಮ:
+                                    {% else %}
+                                        Village:
+                                    {% endif %}
+                                </strong>
+                                {{ complaint['village_name'] or 'N/A' }}
+                            </p>
+
+                            <p>
+                                <strong>
+                                    {% if current_language == 'kn' %}
+                                        ವಾರ್ಡ್:
+                                    {% else %}
+                                        Ward:
+                                    {% endif %}
+                                </strong>
+                                {{ complaint['ward_name'] or 'N/A' }}
+                            </p>
+
+                            <p>
+                                <strong>
+                                    {% if current_language == 'kn' %}
+                                        ನೀರಿನ ಮೂಲ:
+                                    {% else %}
+                                        Water Source:
+                                    {% endif %}
+                                </strong>
+                                {{ complaint['source_name'] or 'N/A' }}
+                            </p>
+
+                            <p>
+                                <strong>
+                                    {% if current_language == 'kn' %}
+                                        ಪರಿಹಾರದ ಮಾಹಿತಿ:
+                                    {% else %}
+                                        Resolution Update:
+                                    {% endif %}
+                                </strong>
+                                {{ complaint['resolution_remarks'] or 'N/A' }}
+                            </p>
+
+                            <span class="resolved-status">
+                                {% if current_language == 'kn' %}
+                                    ಪರಿಹರಿಸಲಾಗಿದೆ
+                                {% else %}
+                                    Resolved
+                                {% endif %}
+                            </span>
+
+                            <p>
+                                <strong>
+                                    {% if current_language == 'kn' %}
+                                        ಪರಿಹರಿಸಿದ ದಿನಾಂಕ:
+                                    {% else %}
+                                        Resolved On:
+                                    {% endif %}
+                                </strong>
+                                {{ complaint['resolved_at'] }}
+                            </p>
+
+                            <a
+                                href="{{ url_for('public_resolution_detail', complaint_id=complaint['id']) }}"
+                                class="resolution-button">
+
+                                {% if current_language == 'kn' %}
+                                    ಪರಿಹಾರದ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ →
+                                {% else %}
+                                    View Resolution Details →
+                                {% endif %}
+
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>
+                        {% if current_language == 'kn' %}
+                            ಇನ್ನೂ ಯಾವುದೇ ದೂರುಗಳನ್ನು ಪರಿಹರಿಸಲಾಗಿಲ್ಲ
+                        {% else %}
+                            No Resolved Complaints Yet
+                        {% endif %}
+                    </h3>
+
+                    <p>
+                        {% if current_language == 'kn' %}
+                            ದೂರುಗಳನ್ನು ಪರಿಹರಿಸಿದ ನಂತರ ಅವುಗಳ ವಿವರಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.
+                        {% else %}
+                            Resolution information will appear here when complaints are resolved.
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="view-all-container">
+            <a href="{{ url_for('all_resolved_complaints') }}" class="view-all-btn">
+                {% if current_language == 'kn' %}
+                    ಎಲ್ಲಾ ಪರಿಹರಿಸಿದ ದೂರುಗಳನ್ನು ವೀಕ್ಷಿಸಿ →
+                {% else %}
+                    View All Resolved Complaints →
+                {% endif %}
+            </a>
+        </div>
+
+    </section>
+
+    <!-- WARD MONITORING -->
+
+    <section class="section" id="ward-monitoring">
+
+        <h2 class="section-title">{{ t('ward_monitoring_title') }}</h2>
+        <p class="section-intro">{{ t('ward_monitoring_intro') }}</p>
+
+        <div class="ward-grid">
+
+            <div class="ward-card">
+                <h3>🏘️ {{ t('ward_wise_monitoring') }}</h3>
+                <p>{{ t('ward_wise_desc') }}</p>
+            </div>
+
+            <div class="ward-card">
+                <h3>🚰 {{ t('source_monitoring') }}</h3>
+                <p>{{ t('source_monitoring_desc') }}</p>
+            </div>
+
+            <div class="ward-card">
+                <h3>📝 {{ t('complaint_monitoring') }}</h3>
+                <p>{{ t('complaint_monitoring_desc') }}</p>
+            </div>
+
+            <div class="ward-card">
+                <h3>🔬 {{ t('quality_monitoring') }}</h3>
+                <p>{{ t('quality_monitoring_desc') }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LOGIN PORTALS -->
+
+    {% if not session.get('user_id') %}
+
+        <section class="section" id="login">
+
+            <h2 class="section-title">{{ t('access_portal') }}</h2>
+            <p class="section-intro">{{ t('choose_account') }}</p>
+
+            <div class="login-grid">
+
+                <div class="login-card">
+                    <div class="login-icon">👤</div>
+                    <h3>{{ t('citizen_portal') }}</h3>
+                    <p>{{ t('citizen_portal_desc') }}</p>
+
+                    <a href="{{ url_for('login', role='citizen') }}" class="login-btn citizen-btn">
+                        {{ t('citizen_login') }}
+                    </a>
+                </div>
+
+                <div class="login-card">
+                    <div class="login-icon">🏛️</div>
+                    <h3>{{ t('administrator_portal') }}</h3>
+                    <p>{{ t('administrator_portal_desc') }}</p>
+
+                    <a href="{{ url_for('login', role='admin') }}" class="login-btn admin-btn">
+                        {{ t('admin_login') }}
+                    </a>
+                </div>
+
+                <div class="login-card">
+                    <div class="login-icon">🧑‍🔬</div>
+                    <h3>{{ t('water_officer_portal') }}</h3>
+                    <p>{{ t('water_officer_desc') }}</p>
+
+                    <a href="{{ url_for('login', role='officer') }}" class="login-btn officer-btn">
+                        {{ t('officer_login') }}
+                    </a>
+                </div>
+
+            </div>
+
+            <p style="margin-top:24px;color:#647589;font-size:14px;">
+                {{ t('new_citizen') }}
+
+                <a href="{{ url_for('register') }}" style="color:#087e91;font-weight:bold;">
+                    {{ t('create_account') }}
+                </a>
+            </p>
+
+        </section>
+
+    {% endif %}
+
+    <!-- FEATURES -->
+
+    <section class="section" id="features">
+
+        <h2 class="section-title">
+            {% if current_language == 'kn' %}
+                ಪ್ರಮುಖ ವೈಶಿಷ್ಟ್ಯಗಳು
+            {% else %}
+                Key Features
+            {% endif %}
+        </h2>
+
+        <p class="section-intro">{{ t('features_intro') }}</p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">💧</div>
+                <h3>{{ t('water_issue_reporting_title') }}</h3>
+                <p>{{ t('water_issue_reporting_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>{{ t('location_details_title') }}</h3>
+                <p>{{ t('location_details_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📷</div>
+                <h3>{{ t('photo_evidence_title') }}</h3>
+                <p>{{ t('photo_evidence_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>{{ t('complaint_tracking_title') }}</h3>
+                <p>{{ t('complaint_tracking_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>{{ t('water_quality_testing_title') }}</h3>
+                <p>{{ t('water_quality_testing_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏛️</div>
+                <h3>{{ t('authority_management_title') }}</h3>
+                <p>{{ t('authority_management_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>{{ t('testing_records_title') }}</h3>
+                <p>{{ t('testing_records_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>{{ t('multilingual_interface_title') }}</h3>
+                <p>{{ t('multilingual_interface_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>{{ t('water_quality_trends') }}</h3>
+                <p>{{ t('water_quality_trends_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>{{ t('water_safety_alerts') }}</h3>
+                <p>{{ t('water_safety_alerts_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>{{ t('citizen_participation') }}</h3>
+                <p>{{ t('citizen_participation_desc') }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section" id="how-it-works">
+
+        <h2 class="section-title">
+            {% if current_language == 'kn' %}
+                ವ್ಯವಸ್ಥೆಯ ಕಾರ್ಯವಿಧಾನ
+            {% else %}
+                How the System Works
+            {% endif %}
+        </h2>
+
+        <p class="section-intro">{{ t('how_it_works_intro') }}</p>
+
+        <div class="steps-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+                <h3>{{ t('step_register') }}</h3>
+                <p>{{ t('step_register_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>{{ t('step_report') }}</h3>
+                <p>{{ t('step_report_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>{{ t('step_investigate') }}</h3>
+                <p>{{ t('step_investigate_desc') }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>{{ t('step_resolve') }}</h3>
+                <p>{{ t('step_resolve_desc') }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+
+        <h2 class="section-title">
+            {% if current_language == 'kn' %}
+                ವ್ಯವಸ್ಥೆಯ ಬಗ್ಗೆ
+            {% else %}
+                About the System
+            {% endif %}
+        </h2>
+
+        <p class="section-intro">{{ t('about_intro') }}</p>
+        <p class="about-text">{{ t('about_description') }}</p>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+
+        <h2 class="section-title">{{ t('contact_support') }}</h2>
+        <p class="section-intro">{{ t('contact_intro') }}</p>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>👤 {{ t('citizen_support') }}</h3>
+                <p>{{ t('citizen_support_desc') }}</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>🏛️ {{ t('village_authorities') }}</h3>
+                <p>{{ t('village_authorities_desc') }}</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>🧑‍🔬 {{ t('water_officers') }}</h3>
+                <p>{{ t('water_officers_desc') }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>{{ t('make_water_safer') }}</h2>
+        <p>{{ t('participation_message') }}</p>
+
+        {% if session.get('user_role') == 'citizen' %}
+
+            <a href="{{ url_for('report_complaint') }}" class="btn btn-primary">
+                {{ t('report_a_water_issue') }}
+            </a>
+
+        {% elif not session.get('user_id') %}
+
+            <a href="{{ url_for('register') }}" class="btn btn-primary">
+                {{ t('register_as_citizen') }}
+            </a>
+
+        {% endif %}
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>💧 AquaCare - Water Quality Reporting System</h2>
+        <p>{{ t('system_name') }}</p>
+
+        <div class="footer-links">
+
+            <a href="{{ url_for('home') }}">{{ t('home') }}</a>
+            <a href="#services">{{ t('services') }}</a>
+            <a href="#water-quality">{{ t('water_quality') }}</a>
+
+            <a href="#resolved-complaints">
+                {% if current_language == 'kn' %}
+                    ಪರಿಹರಿಸಿದ ದೂರುಗಳು
+                {% else %}
+                    Resolved Complaints
+                {% endif %}
+            </a>
+
+            <a href="#about">{{ t('about') }}</a>
+            <a href="#contact">{{ t('contact') }}</a>
+
+        </div>
+
+        <p class="footer-small">
+            © 2026 Water Quality Reporting System. {{ t('footer_message') }}
+        </p>
+
+    </footer>
+
+    <!-- FLASK DATA FOR JAVASCRIPT -->
+
+    <div
+        id="homepage-config"
+        hidden
+        data-homepage-url="{{ url_for('homepage_data')|e }}"
+
+        data-not-specified="{{ t('not_specified')|e }}"
+        data-water-source="{{ t('water_source')|e }}"
+        data-type-not-specified="{{ t('type_not_specified')|e }}"
+        data-village-not-specified="{{ t('village_not_specified')|e }}"
+        data-ward-not-specified="{{ t('ward_not_specified')|e }}"
+
+        data-ph-value="{{ t('ph_value_label')|e }}"
+        data-tds="{{ t('tds_mg')|e }}"
+        data-turbidity="{{ t('turbidity_ntu')|e }}"
+        data-chlorine="{{ t('chlorine_mg')|e }}"
+
+        data-safe="{{ t('officer_assessment_safe')|e }}"
+        data-unsafe="{{ t('officer_assessment_unsafe')|e }}"
+        data-further-testing="{{ t('further_testing_required')|e }}"
+
+        data-tested-on="{{ t('tested_on')|e }}"
+        data-officer="{{ t('officer')|e }}"
+        data-remarks="{{ t('remarks')|e }}"
+
+        data-no-test-records="{{ t('no_test_records')|e }}"
+        data-no-test-records-desc="{{ t('no_test_records_desc')|e }}"
+
+        data-type="{{ t('type')|e }}"
+        data-village="{{ t('village_label')|e }}"
+        data-ward="{{ t('ward_label')|e }}"
+        data-location="{{ t('location_label')|e }}"
+
+        data-registered-source="{{ t('registered_water_source')|e }}"
+        data-no-sources="{{ t('no_registered_sources')|e }}"
+        data-no-sources-desc="{{ t('no_registered_sources_desc')|e }}"
+
+        data-resolved-empty="{% if current_language == 'kn' %}ಇನ್ನೂ ಯಾವುದೇ ದೂರುಗಳನ್ನು ಪರಿಹರಿಸಲಾಗಿಲ್ಲ{% else %}No Resolved Complaints Yet{% endif %}"
+        data-resolved-empty-desc="{% if current_language == 'kn' %}ಪರಿಹಾರದ ವಿವರಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.{% else %}Resolution information will appear here when complaints are resolved.{% endif %}"
+        data-resolved-on="{% if current_language == 'kn' %}ಪರಿಹರಿಸಿದ ದಿನಾಂಕ:{% else %}Resolved On:{% endif %}"
+        data-issue-type="{% if current_language == 'kn' %}ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ:{% else %}Issue Type:{% endif %}"
+        data-view-resolution="{% if current_language == 'kn' %}ಪರಿಹಾರದ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ →{% else %}View Resolution Details →{% endif %}"
+        data-resolved-status="{% if current_language == 'kn' %}ಪರಿಹರಿಸಲಾಗಿದೆ{% else %}Resolved{% endif %}"
+
+        data-resolution-url="{{ url_for('public_resolution_detail', complaint_id=0)|e }}"
+    >
+    </div>
+
+    <!-- AUTOMATIC HOMEPAGE DATA REFRESH -->
+
+    <script>
+
+        const config = document.getElementById("homepage-config");
+
+        const homepageDataUrl = config.dataset.homepageUrl;
+
+        const labels = {
+
+            notSpecified: config.dataset.notSpecified,
+            waterSource: config.dataset.waterSource,
+
+            typeNotSpecified: config.dataset.typeNotSpecified,
+            villageNotSpecified: config.dataset.villageNotSpecified,
+            wardNotSpecified: config.dataset.wardNotSpecified,
+
+            phValue: config.dataset.phValue,
+            tds: config.dataset.tds,
+            turbidity: config.dataset.turbidity,
+            chlorine: config.dataset.chlorine,
+
+            safe: config.dataset.safe,
+            unsafe: config.dataset.unsafe,
+            furtherTesting: config.dataset.furtherTesting,
+
+            testedOn: config.dataset.testedOn,
+            officer: config.dataset.officer,
+            remarks: config.dataset.remarks,
+
+            noTestRecords: config.dataset.noTestRecords,
+            noTestRecordsDesc: config.dataset.noTestRecordsDesc,
+
+            type: config.dataset.type,
+            village: config.dataset.village,
+            ward: config.dataset.ward,
+            location: config.dataset.location,
+
+            registeredSource: config.dataset.registeredSource,
+            noSources: config.dataset.noSources,
+            noSourcesDesc: config.dataset.noSourcesDesc,
+
+            resolvedEmpty: config.dataset.resolvedEmpty,
+            resolvedEmptyDesc: config.dataset.resolvedEmptyDesc,
+            resolvedOn: config.dataset.resolvedOn,
+            issueType: config.dataset.issueType,
+            viewResolution: config.dataset.viewResolution,
+            resolvedStatus: config.dataset.resolvedStatus
+        };
+
+
+        function createElement(tag, className, text) {
+
+            const element = document.createElement(tag);
+
+            if (className) {
+                element.className = className;
+            }
+
+            if (text !== undefined && text !== null) {
+                element.textContent = text;
+            }
+
+            return element;
+        }
+
+
+        function displayValue(value, fallback = labels.notSpecified) {
+
+            if (value === null || value === undefined || value === "") {
+                return fallback;
+            }
+
+            return String(value);
+        }
+
+
+        // CREATE WATER TEST MEASUREMENT
+
+        function createMeasurement(label, value) {
+
+            const measurement = createElement("div", "measurement");
+
+            measurement.appendChild(
+                createElement("span", "", label)
+            );
+
+            measurement.appendChild(
+                createElement("strong", "", displayValue(value))
+            );
+
+            return measurement;
+        }
+
+
+        // CREATE WATER TEST CARD
+
+        function createTestCard(test) {
+
+            const card = createElement("div", "test-card");
+
+            const header = createElement("div", "test-header");
+
+            header.appendChild(
+                createElement(
+                    "h3",
+                    "",
+                    "💧 " + displayValue(test.source_name, labels.waterSource)
+                )
+            );
+
+            header.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    displayValue(test.source_type, labels.typeNotSpecified)
+                )
+            );
+
+            header.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    displayValue(test.village_name, labels.villageNotSpecified)
+                    + ", "
+                    + displayValue(test.ward_name, labels.wardNotSpecified)
+                )
+            );
+
+            const body = createElement("div", "test-body");
+
+            const measurementGrid = createElement("div", "measurement-grid");
+
+            measurementGrid.appendChild(
+                createMeasurement(labels.phValue, test.ph_value)
+            );
+
+            measurementGrid.appendChild(
+                createMeasurement(labels.tds, test.tds)
+            );
+
+            measurementGrid.appendChild(
+                createMeasurement(labels.turbidity, test.turbidity)
+            );
+
+            measurementGrid.appendChild(
+                createMeasurement(labels.chlorine, test.chlorine)
+            );
+
+            body.appendChild(measurementGrid);
+
+            let badgeClass = "result-badge testing";
+            let badgeText = labels.furtherTesting;
+
+            if (test.result === "Safe") {
+                badgeClass = "result-badge safe";
+                badgeText = labels.safe;
+            } else if (test.result === "Unsafe") {
+                badgeClass = "result-badge unsafe";
+                badgeText = labels.unsafe;
+            }
+
+            body.appendChild(
+                createElement("span", badgeClass, badgeText)
+            );
+
+            body.appendChild(
+                createElement(
+                    "p",
+                    "test-date",
+                    "📅 " + labels.testedOn + " " + displayValue(test.tested_at)
+                )
+            );
+
+            body.appendChild(
+                createElement(
+                    "p",
+                    "test-date",
+                    "🧑‍🔬 " + labels.officer + " " + displayValue(test.officer_name)
+                )
+            );
+
+            if (test.remarks) {
+
+                const remarks = createElement("p", "remarks");
+
+                remarks.appendChild(
+                    createElement("strong", "", labels.remarks + ": ")
+                );
+
+                remarks.appendChild(
+                    document.createTextNode(String(test.remarks))
+                );
+
+                body.appendChild(remarks);
+            }
+
+            card.appendChild(header);
+            card.appendChild(body);
+
+            return card;
+        }
+
+
+        // UPDATE WATER TESTS
+
+        function updateLatestTests(tests) {
+
+            const container = document.getElementById("latest-tests-container");
+
+            if (!container) return;
+
+            container.replaceChildren();
+
+            if (!tests || tests.length === 0) {
+
+                const empty = createElement("div", "empty-state");
+
+                empty.appendChild(
+                    createElement("h3", "", labels.noTestRecords)
+                );
+
+                empty.appendChild(
+                    createElement("p", "", labels.noTestRecordsDesc)
+                );
+
+                container.appendChild(empty);
+
+                return;
+            }
+
+            const grid = createElement("div", "test-grid");
+
+            tests.forEach(function(test) {
+                grid.appendChild(createTestCard(test));
+            });
+
+            container.appendChild(grid);
+        }
+
+
+        // CREATE WATER SOURCE CARD
+
+        function createSourceCard(source) {
+
+            const card = createElement("div", "source-card");
+
+            card.appendChild(
+                createElement("div", "source-icon", "🚰")
+            );
+
+            card.appendChild(
+                createElement("h3", "", displayValue(source.source_name))
+            );
+
+            const details = [
+                [labels.type, source.source_type],
+                [labels.village, source.village_name],
+                [labels.ward, source.ward_name],
+                [labels.location, source.location]
+            ];
+
+            details.forEach(function(item) {
+
+                const paragraph = createElement("p");
+
+                paragraph.appendChild(
+                    createElement("strong", "", item[0] + " ")
+                );
+
+                paragraph.appendChild(
+                    document.createTextNode(displayValue(item[1]))
+                );
+
+                card.appendChild(paragraph);
+            });
+
+            card.appendChild(
+                createElement("p", "", labels.registeredSource)
+            );
+
+            return card;
+        }
+
+
+        // UPDATE WATER SOURCES
+
+        function updateWaterSources(sources) {
+
+            const container = document.getElementById("water-sources-container");
+
+            if (!container) return;
+
+            container.replaceChildren();
+
+            if (!sources || sources.length === 0) {
+
+                const empty = createElement("div", "empty-state");
+
+                empty.appendChild(
+                    createElement("h3", "", labels.noSources)
+                );
+
+                empty.appendChild(
+                    createElement("p", "", labels.noSourcesDesc)
+                );
+
+                container.appendChild(empty);
+
+                return;
+            }
+
+            const grid = createElement("div", "source-grid");
+
+            sources.forEach(function(source) {
+                grid.appendChild(createSourceCard(source));
+            });
+
+            container.appendChild(grid);
+        }
+
+
+        // CREATE RESOLVED COMPLAINT CARD
+
+        function createResolvedComplaintCard(complaint) {
+
+            const card = createElement("div", "resolved-card");
+
+            card.appendChild(
+                createElement(
+                    "h3",
+                    "",
+                    "✅ " + displayValue(complaint.complaint_number)
+                )
+            );
+
+            const details = [
+                [labels.issueType, complaint.issue_type],
+                [labels.village, complaint.village_name],
+                [labels.ward, complaint.ward_name],
+                [labels.resolvedOn, complaint.resolved_at]
+            ];
+
+            details.forEach(function(item) {
+
+                const paragraph = createElement("p");
+
+                paragraph.appendChild(
+                    createElement("strong", "", item[0] + " ")
+                );
+
+                paragraph.appendChild(
+                    document.createTextNode(displayValue(item[1]))
+                );
+
+                card.appendChild(paragraph);
+            });
+
+            card.appendChild(
+                createElement(
+                    "span",
+                    "resolved-status",
+                    labels.resolvedStatus
+                )
+            );
+
+            const link = createElement(
+                "a",
+                "resolution-button",
+                labels.viewResolution
+            );
+
+            const resolutionUrl = config.dataset.resolutionUrl;
+
+            link.href = resolutionUrl.replace(/0$/, encodeURIComponent(complaint.id));
+
+            card.appendChild(link);
+
+            return card;
+        }
+
+
+        // UPDATE RESOLVED COMPLAINTS
+
+        function updateResolvedComplaints(complaints) {
+
+            const container = document.getElementById(
+                "resolved-complaints-container"
+            );
+
+            if (!container) return;
+
+            container.replaceChildren();
+
+            if (!complaints || complaints.length === 0) {
+
+                const empty = createElement("div", "empty-state");
+
+                empty.appendChild(
+                    createElement("h3", "", labels.resolvedEmpty)
+                );
+
+                empty.appendChild(
+                    createElement("p", "", labels.resolvedEmptyDesc)
+                );
+
+                container.appendChild(empty);
+
+                return;
+            }
+
+            const grid = createElement("div", "resolved-grid");
+
+            complaints.forEach(function(complaint) {
+                grid.appendChild(
+                    createResolvedComplaintCard(complaint)
+                );
+            });
+
+            container.appendChild(grid);
+        }
+
+
+        // REFRESH HOMEPAGE DATA FROM FLASK
+
+        async function refreshHomepageData() {
+
+            try {
+
+                const response = await fetch(
+                    homepageDataUrl,
+                    {
+                        method: "GET",
+                        cache: "no-store",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Homepage data request failed: " + response.status
+                    );
+                }
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                document.getElementById("total-sources").textContent =
+                    data.total_sources ?? 0;
+
+                document.getElementById("total-tests").textContent =
+                    data.total_tests ?? 0;
+
+                document.getElementById("total-complaints").textContent =
+                    data.total_complaints ?? 0;
+
+                updateLatestTests(data.latest_tests);
+
+                updateWaterSources(data.sources);
+
+                updateResolvedComplaints(data.resolved_complaints);
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to refresh homepage data:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // REFRESH ON PAGE LOAD
+
+        refreshHomepageData();
+
+
+        // AUTOMATIC REFRESH EVERY 10 SECONDS
+
+        setInterval(refreshHomepageData, 10000);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1141 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_language == 'kn' %}
+            ನಿರ್ವಾಹಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | Water Quality Reporting System
+        {% else %}
+            Admin Dashboard | Water Quality Reporting System
+        {% endif %}
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        nav {
+            background: #12365a;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 4px solid #168a9c;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: #ffffff;
+            color: #087e91;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .brand-text h2 {
+            color: white;
+            font-size: 19px;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .brand-text p {
+            color: #d3e3ef;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .welcome-user {
+            color: #e5edf5;
+            font-size: 14px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #9ce6ed;
+        }
+
+        .logout-link {
+            padding: 8px 13px;
+            border: 1px solid #a9c4d8;
+            border-radius: 5px;
+        }
+
+        .language-select {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+            color: #263445;
+            cursor: pointer;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1250px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        /* Page heading */
+        .page-heading {
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            color: #12365a;
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Welcome section */
+        .welcome {
+            background: #ffffff;
+            border: 1px solid #dce5ee;
+            border-left: 5px solid #168a9c;
+            padding: 22px 25px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #12365a;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #536579;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat {
+            background: white;
+            padding: 20px;
+            border: 1px solid #dce5ee;
+            border-radius: 7px;
+            border-top: 3px solid #168a9c;
+        }
+
+        .stat h3 {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stat p {
+            color: #12365a;
+            font-size: 30px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* General panels */
+        .panel {
+            background: white;
+            padding: 24px;
+            border: 1px solid #dce5ee;
+            border-radius: 7px;
+            margin-bottom: 24px;
+        }
+
+        .panel h2 {
+            color: #12365a;
+            font-size: 19px;
+            padding-bottom: 13px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e5ebf1;
+        }
+
+        /* Quick access */
+        .quick-access {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .access-card {
+            border: 1px solid #dce5ee;
+            border-radius: 7px;
+            padding: 20px;
+            background: #f8fafc;
+        }
+
+        .access-card h3 {
+            color: #12365a;
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .access-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .access-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 9px 14px;
+            background: #12365a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .access-btn:hover {
+            background: #087e91;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            margin-top: 7px;
+            background: white;
+            color: #263445;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #168a9c;
+            box-shadow: 0 0 0 2px rgba(22, 138, 156, 0.12);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: #12365a;
+            color: white;
+            padding: 11px 19px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #087e91;
+        }
+
+        /* Officer list */
+        .officer-list {
+            color: #475569;
+            line-height: 2.2;
+            font-size: 14px;
+        }
+
+        .officer-list p {
+            padding: 8px 12px;
+            border-bottom: 1px solid #edf1f5;
+            overflow-wrap: anywhere;
+        }
+
+        .officer-list p:last-child {
+            border-bottom: none;
+        }
+
+        .officer-list strong {
+            color: #12365a;
+        }
+
+        /* Complaints */
+        .complaint {
+            border: 1px solid #dce5ee;
+            border-radius: 7px;
+            padding: 21px;
+            margin: 17px 0;
+            background: #ffffff;
+        }
+
+        .complaint h3 {
+            color: #12365a;
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .complaint p {
+            margin: 9px 0;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint p strong {
+            color: #334155;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 4px;
+            background: #fff4d6;
+            color: #895c00;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #f2dfaa;
+        }
+
+        .status.Resolved {
+            background: #e5f5eb;
+            color: #17633a;
+            border-color: #b9dfc7;
+        }
+
+        .status.Rejected {
+            background: #fdeaea;
+            color: #a12b2b;
+            border-color: #f2c4c4;
+        }
+
+        .status.Assigned,
+        .status.Testing,
+        .status.In-Progress {
+            background: #e7f0fc;
+            color: #24558b;
+            border-color: #c5d8f1;
+        }
+
+        /* Assignment form */
+        .assign-form {
+            background: #f5f8fb;
+            border: 1px solid #dce5ee;
+            padding: 18px;
+            border-radius: 6px;
+            margin-top: 18px;
+        }
+
+        .assign-form h3 {
+            color: #12365a;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .assign-form textarea {
+            resize: vertical;
+        }
+
+        /* Empty state */
+        .empty {
+            background: #f4f8fb;
+            border: 1px dashed #b8c9d8;
+            padding: 25px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .empty h3 {
+            color: #12365a;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #12365a;
+            color: #dbe7f0;
+            text-align: center;
+            padding: 19px 15px;
+            margin-top: 40px;
+            font-size: 13px;
+            border-top: 4px solid #168a9c;
+        }
+
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-access {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 14px 5%;
+            }
+
+            .brand-text h2 {
+                font-size: 15px;
+            }
+
+            .brand-text p {
+                font-size: 11px;
+            }
+
+            .nav-right {
+                width: 100%;
+                gap: 12px;
+            }
+
+            .welcome-user {
+                width: 100%;
+            }
+
+            .container {
+                padding: 0 12px;
+                margin-top: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 22px;
+            }
+
+            .welcome {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat {
+                padding: 15px;
+            }
+
+            .stat p {
+                font-size: 25px;
+            }
+
+            .quick-access,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .complaint {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="brand">
+        <div class="brand-icon">💧</div>
+
+        <div class="brand-text">
+            <h2>
+                {% if current_language == 'kn' %}
+                    ಗ್ರಾಮ / ವಾರ್ಡ್ ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ
+                {% else %}
+                    Water Quality Reporting System
+                {% endif %}
+            </h2>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ಸಾರ್ವಜನಿಕ ನೀರು ಸೇವಾ ಪೋರ್ಟಲ್
+                {% else %}
+                    Village / Ward Public Water Services
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="nav-right">
+
+        <span class="welcome-user">
+            {% if current_language == 'kn' %}
+                ಸ್ವಾಗತ, {{ admin_name }}
+            {% else %}
+                Welcome, {{ admin_name }}
+            {% endif %}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">
+            {% if current_language == 'kn' %}ಲಾಗ್ ಔಟ್{% else %}Logout{% endif %}
+        </a>
+
+        <select
+            class="language-select"
+            id="language"
+            aria-label="Select language"
+            data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+            onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+            {% for code, language in supported_languages.items() %}
+                <option value="{{ code }}"
+                    {% if current_language == code %}selected{% endif %}>
+                    {{ language }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <!-- Page heading -->
+    <section class="page-heading">
+
+        <div class="breadcrumb">
+            {% if current_language == 'kn' %}
+                ಮುಖಪುಟ / ನಿರ್ವಾಹಕ ವಿಭಾಗ
+            {% else %}
+                Home / Administration
+            {% endif %}
+        </div>
+
+        <h1>
+            {% if current_language == 'kn' %}
+                ನಿರ್ವಾಹಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+            {% else %}
+                Admin Dashboard
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if current_language == 'kn' %}
+                ವ್ಯವಸ್ಥೆಯ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ನೀರಿನ ಗುಣಮಟ್ಟದ ದೂರುಗಳನ್ನು ನಿರ್ವಹಿಸಿ.
+            {% else %}
+                Manage system activities and monitor water quality complaints.
+            {% endif %}
+        </p>
+
+    </section>
+
+    <!-- Welcome section -->
+    <section class="welcome">
+
+        <h2>
+            {% if current_language == 'kn' %}
+                ನಿರ್ವಾಹಕರಿಗೆ ಸ್ವಾಗತ
+            {% else %}
+                Welcome to the Administration Panel
+            {% endif %}
+        </h2>
+
+        <p>
+            {% if current_language == 'kn' %}
+                ನಾಗರಿಕರ ದೂರುಗಳನ್ನು ನಿರ್ವಹಿಸಿ, ಅಧಿಕಾರಿಗಳ ಖಾತೆಗಳನ್ನು ರಚಿಸಿ
+                ಮತ್ತು ನೀರಿನ ಗುಣಮಟ್ಟದ ಸಮಸ್ಯೆಗಳನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ.
+            {% else %}
+                Manage citizen complaints, create officer accounts and
+                monitor water quality issues in your village or ward.
+            {% endif %}
+        </p>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+
+        <div class="stat">
+            <h3>
+                {% if current_language == 'kn' %}ಒಟ್ಟು ದೂರುಗಳು{% else %}Total Complaints{% endif %}
+            </h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>
+                {% if current_language == 'kn' %}ಬಾಕಿ ಇರುವವು{% else %}Pending{% endif %}
+            </h3>
+            <p>{{ pending }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>
+                {% if current_language == 'kn' %}ಸಕ್ರಿಯ ದೂರುಗಳು{% else %}Active Complaints{% endif %}
+            </h3>
+            <p>{{ active }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>
+                {% if current_language == 'kn' %}ಪರಿಹರಿಸಲಾದವು{% else %}Resolved{% endif %}
+            </h3>
+            <p>{{ resolved }}</p>
+        </div>
+
+    </section>
+
+    <!-- Quick access -->
+    <section class="panel">
+
+        <h2>
+            {% if current_language == 'kn' %}
+                ವ್ಯವಸ್ಥೆಯ ನಿರ್ವಹಣೆ
+            {% else %}
+                System Management
+            {% endif %}
+        </h2>
+
+        <div class="quick-access">
+
+            <div class="access-card">
+
+                <h3>
+                    💧
+                    {% if current_language == 'kn' %}
+                        ನೀರಿನ ಮೂಲ ನಿರ್ವಹಣೆ
+                    {% else %}
+                        Water Source Management
+                    {% endif %}
+                </h3>
+
+                <p>
+                    {% if current_language == 'kn' %}
+                        ಗ್ರಾಮದ ನೀರಿನ ಮೂಲಗಳನ್ನು ನೋಂದಾಯಿಸಿ ಮತ್ತು ಅವುಗಳ ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಿ.
+                    {% else %}
+                        Register village water sources and manage
+                        source information.
+                    {% endif %}
+                </p>
+
+                <a href="{{ url_for('admin_water_sources') }}"
+                   class="access-btn">
+
+                    {% if current_language == 'kn' %}
+                        ನೀರಿನ ಮೂಲಗಳನ್ನು ನಿರ್ವಹಿಸಿ →
+                    {% else %}
+                        Manage Water Sources →
+                    {% endif %}
+
+                </a>
+
+            </div>
+
+            <div class="access-card">
+
+                <h3>
+                    👮
+                    {% if current_language == 'kn' %}
+                        ಅಧಿಕಾರಿ ನಿರ್ವಹಣೆ
+                    {% else %}
+                        Officer Management
+                    {% endif %}
+                </h3>
+
+                <p>
+                    {% if current_language == 'kn' %}
+                        ಅಧಿಕಾರಿಗಳ ಖಾತೆಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ನೋಂದಾಯಿತ ನೀರಿನ ಗುಣಮಟ್ಟದ ಅಧಿಕಾರಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ.
+                    {% else %}
+                        Create officer accounts and view
+                        registered water quality officers.
+                    {% endif %}
+                </p>
+
+                <a href="#officer-section" class="access-btn">
+
+                    {% if current_language == 'kn' %}
+                        ಅಧಿಕಾರಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ →
+                    {% else %}
+                        Manage Officers →
+                    {% endif %}
+
+                </a>
+
+            </div>
+
+            <div class="access-card">
+
+                <h3>
+                    📋
+                    {% if current_language == 'kn' %}
+                        ದೂರು ನಿರ್ವಹಣೆ
+                    {% else %}
+                        Complaint Management
+                    {% endif %}
+                </h3>
+
+                <p>
+                    {% if current_language == 'kn' %}
+                        ನಾಗರಿಕರ ದೂರುಗಳನ್ನು ವೀಕ್ಷಿಸಿ, ಅವುಗಳ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ತನಿಖೆಗಾಗಿ ಅಧಿಕಾರಿಗಳನ್ನು ನಿಯೋಜಿಸಿ.
+                    {% else %}
+                        View citizen complaints, check their
+                        status and assign officers for investigation.
+                    {% endif %}
+                </p>
+
+                <a href="#complaint-section" class="access-btn">
+
+                    {% if current_language == 'kn' %}
+                        ದೂರುಗಳನ್ನು ವೀಕ್ಷಿಸಿ →
+                    {% else %}
+                        View Complaints →
+                    {% endif %}
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Create officer -->
+    <section class="panel" id="officer-section">
+
+        <h2>
+            {% if current_language == 'kn' %}
+                ಅಧಿಕಾರಿ ಖಾತೆಯನ್ನು ರಚಿಸಿ
+            {% else %}
+                Create Officer Account
+            {% endif %}
+        </h2>
+
+        <form action="{{ url_for('create_officer') }}" method="POST">
+
+            <div class="form-grid">
+
+                <label>
+                    {% if current_language == 'kn' %}ಅಧಿಕಾರಿಯ ಹೆಸರು{% else %}Officer Name{% endif %}
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        placeholder="{% if current_language == 'kn' %}ಅಧಿಕಾರಿಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ{% else %}Enter officer name{% endif %}"
+                        required
+                        minlength="3">
+                </label>
+
+                <label>
+                    {% if current_language == 'kn' %}ಇಮೇಲ್ ವಿಳಾಸ{% else %}Email Address{% endif %}
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="officer@example.com"
+                        required>
+                </label>
+
+                <label>
+                    {% if current_language == 'kn' %}ಮೊಬೈಲ್ ಸಂಖ್ಯೆ{% else %}Mobile Number{% endif %}
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="{% if current_language == 'kn' %}10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ{% else %}10-digit mobile number{% endif %}"
+                        pattern="[6-9][0-9]{9}"
+                        required>
+                </label>
+
+                <label>
+                    {% if current_language == 'kn' %}ತಾತ್ಕಾಲಿಕ ಪಾಸ್‌ವರ್ಡ್{% else %}Temporary Password{% endif %}
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="{% if current_language == 'kn' %}ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು{% else %}Minimum 8 characters{% endif %}"
+                        minlength="8"
+                        required>
+                </label>
+
+            </div>
+
+            <button type="submit">
+                {% if current_language == 'kn' %}
+                    ಅಧಿಕಾರಿಯನ್ನು ರಚಿಸಿ
+                {% else %}
+                    Create Officer
+                {% endif %}
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Officer list -->
+    <section class="panel">
+
+        <h2>
+            {% if current_language == 'kn' %}
+                ನೋಂದಾಯಿತ ಅಧಿಕಾರಿಗಳು
+            {% else %}
+                Registered Officers
+            {% endif %}
+        </h2>
+
+        {% if officers %}
+
+            <div class="officer-list">
+
+                {% for officer in officers %}
+
+                    <p>
+                        <strong>{{ officer['full_name'] }}</strong>
+                        — {{ officer['email'] }}
+                        — {{ officer['phone'] }}
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಕಾರಿಗಳನ್ನು ರಚಿಸಿಲ್ಲ.
+                {% else %}
+                    No officers have been created yet.
+                {% endif %}
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- All complaints -->
+    <section class="panel" id="complaint-section">
+
+        <h2>
+            {% if current_language == 'kn' %}
+                ಎಲ್ಲಾ ನಾಗರಿಕರ ದೂರುಗಳು
+            {% else %}
+                All Citizen Complaints
+            {% endif %}
+        </h2>
+
+        {% if complaints %}
+
+            {% for complaint in complaints %}
+
+                <article class="complaint">
+
+                    <h3>{{ complaint['issue_type'] }}</h3>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ದೂರು ಸಂಖ್ಯೆ:{% else %}Complaint ID:{% endif %}
+                        </strong>
+                        {{ complaint['complaint_number'] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ನಾಗರಿಕರ ಹೆಸರು:{% else %}Citizen:{% endif %}
+                        </strong>
+                        {{ complaint['citizen_name'] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ನಾಗರಿಕರ ದೂರವಾಣಿ:{% else %}Citizen Phone:{% endif %}
+                        </strong>
+                        {{ complaint['citizen_phone'] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ಗ್ರಾಮ:{% else %}Village:{% endif %}
+                        </strong>
+                        {{ complaint['village_name'] or ('ಲಭ್ಯವಿಲ್ಲ' if current_language == 'kn' else 'N/A') }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ವಾರ್ಡ್:{% else %}Ward:{% endif %}
+                        </strong>
+                        {{ complaint['ward_name'] or ('ಲಭ್ಯವಿಲ್ಲ' if current_language == 'kn' else 'N/A') }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ನೀರಿನ ಮೂಲ:{% else %}Water Source:{% endif %}
+                        </strong>
+                        {{ complaint['source_name'] or ('ಲಭ್ಯವಿಲ್ಲ' if current_language == 'kn' else 'N/A') }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ಸ್ಥಳ:{% else %}Location:{% endif %}
+                        </strong>
+                        {{ complaint['location'] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ವಿವರಣೆ:{% else %}Description:{% endif %}
+                        </strong>
+                        {{ complaint['description'] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ಸಲ್ಲಿಸಿದ ದಿನಾಂಕ:{% else %}Submitted:{% endif %}
+                        </strong>
+                        {{ complaint['created_at'] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ಸ್ಥಿತಿ:{% else %}Status:{% endif %}
+                        </strong>
+
+                        <span class="status {{ complaint['status']|replace(' ', '-') }}">
+
+                            {% if current_language == 'kn' %}
+                                {% if complaint['status'] == 'Pending' %}
+                                    ಬಾಕಿಯಿದೆ
+                                {% elif complaint['status'] == 'Resolved' %}
+                                    ಪರಿಹರಿಸಲಾಗಿದೆ
+                                {% elif complaint['status'] == 'Rejected' %}
+                                    ತಿರಸ್ಕರಿಸಲಾಗಿದೆ
+                                {% elif complaint['status'] == 'Assigned' %}
+                                    ನಿಯೋಜಿಸಲಾಗಿದೆ
+                                {% elif complaint['status'] == 'Testing' %}
+                                    ಪರೀಕ್ಷೆಯಲ್ಲಿದೆ
+                                {% elif complaint['status'] in ['In Progress', 'In-Progress'] %}
+                                    ಪ್ರಗತಿಯಲ್ಲಿದೆ
+                                {% else %}
+                                    {{ complaint['status'] }}
+                                {% endif %}
+                            {% else %}
+                                {{ complaint['status'] }}
+                            {% endif %}
+
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>
+                            {% if current_language == 'kn' %}ನಿಯೋಜಿಸಲಾದ ಅಧಿಕಾರಿ:{% else %}Assigned Officer:{% endif %}
+                        </strong>
+                        {{ complaint['officer_name'] or ('ನಿಯೋಜಿಸಲಾಗಿಲ್ಲ' if current_language == 'kn' else 'Not assigned') }}
+                    </p>
+
+                    {% if complaint['photo_path'] %}
+
+                        <p>
+                            <strong>
+                                {% if current_language == 'kn' %}ದೂರಿನ ಛಾಯಾಚಿತ್ರ:{% else %}Complaint Photograph:{% endif %}
+                            </strong>
+                        </p>
+
+                        <img
+                            src="{{ url_for('static', filename=complaint['photo_path']) }}"
+                            alt="{% if current_language == 'kn' %}ದೂರಿನ ಛಾಯಾಚಿತ್ರ{% else %}Complaint photograph{% endif %}"
+                            style="max-width:200px;width:100%;border-radius:6px;border:1px solid #dce5ee;"
+                        >
+
+                    {% endif %}
+
+                    {% if complaint['status'] not in ['Resolved', 'Rejected'] %}
+
+                        {% if officers %}
+
+                            <form
+                                action="{{ url_for('assign_complaint', complaint_id=complaint['id']) }}"
+                                method="POST"
+                                class="assign-form"
+                            >
+
+                                <h3>
+                                    {% if current_language == 'kn' %}
+                                        ಅಧಿಕಾರಿಯನ್ನು ನಿಯೋಜಿಸಿ / ಮರುನಿಯೋಜಿಸಿ
+                                    {% else %}
+                                        Assign / Reassign Officer
+                                    {% endif %}
+                                </h3>
+
+                                <label>
+                                    {% if current_language == 'kn' %}ಅಧಿಕಾರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ{% else %}Select Officer{% endif %}
+
+                                    <select name="officer_id" required>
+
+                                        <option value="">
+                                            {% if current_language == 'kn' %}
+                                                ಅಧಿಕಾರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                                            {% else %}
+                                                Choose an officer
+                                            {% endif %}
+                                        </option>
+
+                                        {% for officer in officers %}
+
+                                            <option
+                                                value="{{ officer['id'] }}"
+                                                {% if complaint['assigned_to'] == officer['id'] %}
+                                                    selected
+                                                {% endif %}
+                                            >
+                                                {{ officer['full_name'] }}
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+                                </label>
+
+                                <label>
+                                    {% if current_language == 'kn' %}
+                                        ನಿಯೋಜನೆ ಸೂಚನೆಗಳು
+                                    {% else %}
+                                        Assignment Remarks
+                                    {% endif %}
+
+                                    <textarea
+                                        name="remarks"
+                                        rows="2"
+                                        placeholder="{% if current_language == 'kn' %}ನಿಯೋಜನೆಗೆ ಸಂಬಂಧಿಸಿದ ಸೂಚನೆಗಳನ್ನು ನಮೂದಿಸಿ{% else %}Enter assignment instructions{% endif %}"
+                                    >{% if current_language == 'kn' %}ತನಿಖೆಗಾಗಿ ದೂರನ್ನು ನಿಯೋಜಿಸಲಾಗಿದೆ.{% else %}Complaint assigned for investigation.{% endif %}</textarea>
+                                </label>
+
+                                <button type="submit">
+                                    {% if current_language == 'kn' %}
+                                        ದೂರನ್ನು ನಿಯೋಜಿಸಿ
+                                    {% else %}
+                                        Assign Complaint
+                                    {% endif %}
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <p>
+                                {% if current_language == 'kn' %}
+                                    ದೂರುಗಳನ್ನು ನಿಯೋಜಿಸುವ ಮೊದಲು ಅಧಿಕಾರಿಯ ಖಾತೆಯನ್ನು ರಚಿಸಿ.
+                                {% else %}
+                                    Create an officer account before assigning complaints.
+                                {% endif %}
+                            </p>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <h3>
+                    {% if current_language == 'kn' %}
+                        ಯಾವುದೇ ದೂರುಗಳು ಲಭ್ಯವಿಲ್ಲ
+                    {% else %}
+                        No Complaints Available
+                    {% endif %}
+                </h3>
+
+                <p>
+                    {% if current_language == 'kn' %}
+                        ನಾಗರಿಕರ ದೂರುಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.
+                    {% else %}
+                        Citizen complaints will appear here.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    {% if current_language == 'kn' %}
+        © 2026 | ಗ್ರಾಮ / ವಾರ್ಡ್ ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ | ಆಡಳಿತ ವಿಭಾಗ
+    {% else %}
+        © 2026 | Water Quality Reporting System in Village/Ward | Administration Panel
+    {% endif %}
+</footer>
+
+</body>
+</html>

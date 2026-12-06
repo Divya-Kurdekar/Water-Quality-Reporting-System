@@ -1,0 +1,725 @@
+```html
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_language == 'kn' %}
+            ನೀರಿನ ಗುಣಮಟ್ಟ ಪರೀಕ್ಷೆ | AquaCare
+        {% else %}
+            Water Quality Test | AquaCare
+        {% endif %}
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f6fb;
+            color: #243447;
+        }
+
+        .navbar {
+            background: #075985;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .navbar h2 {
+            font-size: 23px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #0e7490;
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .language-select {
+            padding: 9px;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            color: #075985;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            color: #075985;
+            font-size: 18px;
+            margin: 20px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .unit {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #0284c7;
+            padding: 14px;
+            border-radius: 6px;
+            color: #1e40af;
+            line-height: 1.6;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box {
+            background: #fff7ed;
+            border-left: 4px solid #ea580c;
+            padding: 14px;
+            border-radius: 6px;
+            color: #9a3412;
+            line-height: 1.6;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .flash {
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .flash.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .flash.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .flash.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: #0284c7;
+            color: white;
+            flex: 1;
+        }
+
+        .submit-btn:hover {
+            background: #0369a1;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+
+            .navbar {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2>💧 AquaCare</h2>
+
+        <div class="nav-right">
+
+            <select
+                class="language-select"
+                id="language"
+                aria-label="Select language"
+                data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+                onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+                {% for code, language in supported_languages.items() %}
+                    <option value="{{ code }}"
+                        {% if current_language == code %}selected{% endif %}>
+                        {{ language }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <a href="{{ url_for('officer_dashboard') }}">
+                {% if current_language == 'kn' %}
+                    ← ಅಧಿಕಾರಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+                {% else %}
+                    ← Officer Dashboard
+                {% endif %}
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+
+            <h1>
+                {% if current_language == 'kn' %}
+                    ನೀರಿನ ಗುಣಮಟ್ಟ ಪರೀಕ್ಷೆ ನಮೂದು
+                {% else %}
+                    Water Quality Test Entry
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ನೋಂದಾಯಿತ ಗ್ರಾಮ ಮತ್ತು ವಾರ್ಡ್ ನೀರಿನ ಮೂಲಗಳ ಗುಣಮಟ್ಟದ ಅಳತೆಗಳನ್ನು ದಾಖಲಿಸಿ.
+                {% else %}
+                    Record water quality measurements for registered
+                    village and ward water sources.
+                {% endif %}
+            </p>
+
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        {% if sources %}
+
+        <div class="form-card">
+
+            <div class="info-box">
+
+                <strong>
+                    {% if current_language == 'kn' %}
+                        ಪರೀಕ್ಷೆ ದಾಖಲಿಸುವ ಸೂಚನೆಗಳು
+                    {% else %}
+                        Test recording instructions
+                    {% endif %}
+                </strong>
+                <br>
+
+                {% if current_language == 'kn' %}
+                    ನೈಜ ನೀರಿನ ಪರೀಕ್ಷೆಯಿಂದ ಪಡೆದ ಅಳತೆಗಳನ್ನು ನಮೂದಿಸಿ.
+                    ಸರಿಯಾದ ನೋಂದಾಯಿತ ನೀರಿನ ಮೂಲವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು
+                    ಅಧಿಕಾರಿಯ ಮೌಲ್ಯಮಾಪನವನ್ನು ಒದಗಿಸಿ.
+                {% else %}
+                    Enter measurements from an actual water test.
+                    Select the correct registered water source and
+                    provide the officer's assessment.
+                {% endif %}
+
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('officer_water_test_entry') }}">
+
+                <h3 class="section-title">
+                    {% if current_language == 'kn' %}
+                        1. ನೀರಿನ ಮೂಲದ ಮಾಹಿತಿ
+                    {% else %}
+                        1. Water Source Information
+                    {% endif %}
+                </h3>
+
+                <div class="form-group">
+
+                    <label for="source_id">
+                        {% if current_language == 'kn' %}
+                            ನೀರಿನ ಮೂಲವನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                        {% else %}
+                            Select Water Source
+                        {% endif %}
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="source_id"
+                        id="source_id"
+                        required
+                    >
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                -- ನೀರಿನ ಮೂಲವನ್ನು ಆಯ್ಕೆಮಾಡಿ --
+                            {% else %}
+                                -- Select Water Source --
+                            {% endif %}
+                        </option>
+
+                        {% for source in sources %}
+
+                        <option value="{{ source['id'] }}">
+
+                            {{ source['source_name'] }}
+                            ({{ source['source_type'] }})
+                            -
+                            {{ source['village_name'] or ('ಗ್ರಾಮವನ್ನು ನಮೂದಿಸಿಲ್ಲ' if current_language == 'kn' else 'Village not specified') }}
+                            /
+                            {{ source['ward_name'] or ('ವಾರ್ಡ್ ಅನ್ನು ನಮೂದಿಸಿಲ್ಲ' if current_language == 'kn' else 'Ward not specified') }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <h3 class="section-title">
+                    {% if current_language == 'kn' %}
+                        2. ನೀರಿನ ಗುಣಮಟ್ಟದ ಅಳತೆಗಳು
+                    {% else %}
+                        2. Water Quality Measurements
+                    {% endif %}
+                </h3>
+
+                <div class="grid">
+
+                    <div class="form-group">
+
+                        <label for="ph_value">
+                            {% if current_language == 'kn' %}pH ಮೌಲ್ಯ{% else %}pH Value{% endif %}
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="ph_value"
+                            id="ph_value"
+                            min="0"
+                            max="14"
+                            step="0.01"
+                            placeholder="{% if current_language == 'kn' %}ಉದಾಹರಣೆ: 7.2{% else %}Example: 7.2{% endif %}"
+                            required
+                        >
+
+                        <div class="unit">
+                            {% if current_language == 'kn' %}
+                                ವ್ಯಾಪ್ತಿ: 0 ರಿಂದ 14
+                            {% else %}
+                                Range: 0 to 14
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="tds">
+                            TDS
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="tds"
+                            id="tds"
+                            min="0"
+                            step="0.01"
+                            placeholder="{% if current_language == 'kn' %}ಉದಾಹರಣೆ: 250{% else %}Example: 250{% endif %}"
+                            required
+                        >
+
+                        <div class="unit">
+                            {% if current_language == 'kn' %}
+                                ಘಟಕ: mg/L
+                            {% else %}
+                                Unit: mg/L
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="turbidity">
+                            {% if current_language == 'kn' %}ಮಸುಕಿನ ಮಟ್ಟ (Turbidity){% else %}Turbidity{% endif %}
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="turbidity"
+                            id="turbidity"
+                            min="0"
+                            step="0.01"
+                            placeholder="{% if current_language == 'kn' %}ಉದಾಹರಣೆ: 1.0{% else %}Example: 1.0{% endif %}"
+                            required
+                        >
+
+                        <div class="unit">
+                            {% if current_language == 'kn' %}
+                                ಘಟಕ: NTU
+                            {% else %}
+                                Unit: NTU
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="chlorine">
+                            {% if current_language == 'kn' %}ಕ್ಲೋರಿನ್{% else %}Chlorine{% endif %}
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="chlorine"
+                            id="chlorine"
+                            min="0"
+                            step="0.01"
+                            placeholder="{% if current_language == 'kn' %}ಉದಾಹರಣೆ: 0.2{% else %}Example: 0.2{% endif %}"
+                            required
+                        >
+
+                        <div class="unit">
+                            {% if current_language == 'kn' %}
+                                ಘಟಕ: mg/L
+                            {% else %}
+                                Unit: mg/L
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h3 class="section-title">
+                    {% if current_language == 'kn' %}
+                        3. ಅಧಿಕಾರಿಯ ಮೌಲ್ಯಮಾಪನ
+                    {% else %}
+                        3. Officer Assessment
+                    {% endif %}
+                </h3>
+
+                <div class="form-group">
+
+                    <label for="result">
+                        {% if current_language == 'kn' %}
+                            ಪರೀಕ್ಷೆಯ ಮೌಲ್ಯಮಾಪನ
+                        {% else %}
+                            Test Assessment
+                        {% endif %}
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="result"
+                        id="result"
+                        required
+                    >
+
+                        <option value="">
+                            {% if current_language == 'kn' %}
+                                -- ಮೌಲ್ಯಮಾಪನವನ್ನು ಆಯ್ಕೆಮಾಡಿ --
+                            {% else %}
+                                -- Select Assessment --
+                            {% endif %}
+                        </option>
+
+                        <option value="Safe">
+                            {% if current_language == 'kn' %}ಸುರಕ್ಷಿತ{% else %}Safe{% endif %}
+                        </option>
+
+                        <option value="Unsafe">
+                            {% if current_language == 'kn' %}ಅಸುರಕ್ಷಿತ{% else %}Unsafe{% endif %}
+                        </option>
+
+                        <option value="Needs Further Testing">
+                            {% if current_language == 'kn' %}
+                                ಹೆಚ್ಚಿನ ಪರೀಕ್ಷೆಯ ಅಗತ್ಯವಿದೆ
+                            {% else %}
+                                Needs Further Testing
+                            {% endif %}
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="remarks">
+                        {% if current_language == 'kn' %}
+                            ಅಧಿಕಾರಿಯ ಟಿಪ್ಪಣಿಗಳು
+                        {% else %}
+                            Officer Remarks
+                        {% endif %}
+                    </label>
+
+                    <textarea
+                        name="remarks"
+                        id="remarks"
+                        maxlength="1000"
+                        placeholder="{% if current_language == 'kn' %}ಪರೀಕ್ಷೆಯ ವೀಕ್ಷಣೆಗಳು, ಪ್ರಯೋಗಾಲಯದ ವಿವರಗಳು ಅಥವಾ ಇತರ ಟಿಪ್ಪಣಿಗಳನ್ನು ನಮೂದಿಸಿ...{% else %}Enter test observations, laboratory details or other remarks...{% endif %}"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="warning-box">
+
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಪ್ರಮುಖ ಸೂಚನೆ:
+                        {% else %}
+                            Important:
+                        {% endif %}
+                    </strong>
+
+                    {% if current_language == 'kn' %}
+                        ಮೌಲ್ಯಮಾಪನವು ಅಧಿಕಾರಿಯ ದಾಖಲಿಸಿದ ಅಭಿಪ್ರಾಯವಾಗಿದೆ.
+                        ಈ ನಾಲ್ಕು ಅಳತೆಗಳನ್ನು ಮಾತ್ರ ನಮೂದಿಸುವುದರಿಂದ ನೀರು
+                        ಕುಡಿಯಲು ಸುರಕ್ಷಿತವೆಂದು ಖಚಿತಪಡಿಸಲಾಗುವುದಿಲ್ಲ.
+                        ಅನ್ವಯವಾಗುವ ಕುಡಿಯುವ ನೀರಿನ ಮಾನದಂಡಗಳು ಮತ್ತು
+                        ಪ್ರಯೋಗಾಲಯದ ವಿಧಾನಗಳನ್ನು ಅನುಸರಿಸಿ.
+                    {% else %}
+                        The assessment is the officer's recorded
+                        assessment. Entering these four measurements
+                        alone does not establish that water is safe
+                        for drinking. Follow applicable drinking-water
+                        standards and laboratory procedures.
+                    {% endif %}
+
+                </div>
+
+
+                <div class="button-group">
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        {% if current_language == 'kn' %}
+                            ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶಗಳನ್ನು ಉಳಿಸಿ
+                        {% else %}
+                            Save Test Results
+                        {% endif %}
+                    </button>
+
+                    <a
+                        href="{{ url_for('officer_dashboard') }}"
+                        class="cancel-btn"
+                    >
+                        {% if current_language == 'kn' %}
+                            ರದ್ದುಮಾಡಿ
+                        {% else %}
+                            Cancel
+                        {% endif %}
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-box">
+
+            <h3>
+                {% if current_language == 'kn' %}
+                    ನೀರಿನ ಮೂಲಗಳು ಲಭ್ಯವಿಲ್ಲ
+                {% else %}
+                    No Water Sources Available
+                {% endif %}
+            </h3>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶಗಳನ್ನು ನಮೂದಿಸುವ ಮೊದಲು
+                    ನಿರ್ವಾಹಕರು ನೀರಿನ ಮೂಲವನ್ನು ನೋಂದಾಯಿಸಬೇಕು.
+                {% else %}
+                    The administrator must register a water source
+                    before you can enter test results.
+                {% endif %}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        {% if current_language == 'kn' %}
+            © 2026 AquaCare - ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ
+        {% else %}
+            © 2026 AquaCare - Water Quality Reporting System
+        {% endif %}
+    </footer>
+
+</body>
+</html>
+```

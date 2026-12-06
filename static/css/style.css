@@ -1,0 +1,1139 @@
+
+/* =====================================================
+   AQUACARE – GOVERNMENT-INSPIRED PORTAL DESIGN
+   Common stylesheet for all 13 application pages
+===================================================== */
+
+/* 1. GLOBAL SETTINGS */
+:root {
+    --navy: #092d50;
+    --navy-dark: #06213b;
+    --blue: #14558a;
+    --blue-light: #eaf3fa;
+    --saffron: #e99a25;
+    --green: #23845a;
+    --red: #c74747;
+    --white: #ffffff;
+    --background: #f3f6fa;
+    --border: #dce4ec;
+    --text: #263b50;
+    --muted: #687b8e;
+    --shadow: 0 3px 14px rgba(9, 45, 80, 0.07);
+    --radius: 7px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 2. GOVERNMENT-STYLE TOP BAR */
+.top-bar {
+    background: var(--navy-dark);
+    color: white;
+    padding: 7px 0;
+    font-size: 12px;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.top-links a {
+    color: white;
+}
+
+/* 3. MAIN HEADER */
+.main-header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    border-top: 4px solid var(--saffron);
+    padding: 17px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 60px;
+    height: 60px;
+    background: var(--blue-light);
+    border: 1px solid #cbddec;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.brand-text h1 {
+    font-size: 23px;
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.brand-text p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.portal-status {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.header-login {
+    background: var(--blue);
+    color: white;
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 4. NAVIGATION */
+.navbar {
+    background: var(--navy);
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    display: inline-block;
+    color: white;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #174e79;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-item.active {
+    border-bottom: 3px solid var(--saffron);
+}
+
+/* 5. PAGE LAYOUT */
+main,
+.page-content {
+    min-height: 60vh;
+}
+
+.page-section {
+    padding: 35px 0;
+}
+
+.page-header {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--saffron);
+    padding: 20px 24px;
+    margin: 25px 0;
+    border-radius: var(--radius);
+}
+
+.page-header h1,
+.page-header h2 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* 6. HOME PAGE HERO */
+.hero-section {
+    background: linear-gradient(110deg, var(--navy), #17669b);
+    color: white;
+    padding: 70px 0;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+}
+
+.hero-text {
+    max-width: 750px;
+}
+
+.hero-label,
+.section-label {
+    display: inline-block;
+    color: #d5eaff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-text h2 {
+    font-size: 38px;
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+.hero-text h2 span {
+    display: block;
+    color: #d3edff;
+}
+
+.hero-text p {
+    color: #e5f1fb;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 680px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-water-icon {
+    min-width: 210px;
+    text-align: center;
+}
+
+.water-circle {
+    width: 170px;
+    height: 170px;
+    border: 2px solid #b5dfff;
+    background: #ffffff17;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+    margin: auto;
+}
+
+/* 7. BUTTONS */
+.btn,
+button,
+input[type="submit"] {
+    transition: 0.2s ease;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-primary,
+button[type="submit"],
+input[type="submit"] {
+    background: var(--blue);
+    color: white;
+    border: 1px solid var(--blue);
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-white {
+    background: white;
+    color: var(--navy);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.btn-success {
+    background: var(--green);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--red);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--saffron);
+    color: #282828;
+}
+
+/* 8. FORMS – LOGIN, REGISTER, COMPLAINTS, WATER TESTS */
+form {
+    width: 100%;
+}
+
+.form-container,
+.form-card,
+.auth-card,
+.login-card,
+.register-card,
+.complaint-form,
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.form-container h2,
+.form-card h2,
+.auth-card h2,
+.login-card h2,
+.register-card h2,
+.card h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.form-group,
+.form-row,
+.input-group {
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+label {
+    display: block;
+    color: #344c62;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    background: white;
+    border: 1px solid #cbd6e0;
+    border-radius: 4px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(20, 85, 138, 0.10);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 7px;
+}
+
+input[type="file"] {
+    background: #f7f9fc;
+    padding: 9px;
+    border: 1px dashed #b9c9d8;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.form-help,
+.help-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+/* 9. LOGIN AND REGISTRATION */
+.auth-section,
+.login-section,
+.register-section {
+    padding: 50px 15px;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card,
+.login-card,
+.register-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 32px;
+}
+
+.auth-card h1,
+.login-card h1,
+.register-card h1 {
+    color: var(--navy);
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.auth-card .subtitle,
+.login-card p,
+.register-card p {
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.auth-links {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.auth-card button,
+.login-card button,
+.register-card button {
+    width: 100%;
+    padding: 12px;
+}
+
+/* 10. DASHBOARD SUMMARY CARDS */
+.dashboard,
+.dashboard-container {
+    padding: 30px 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1,
+.dashboard-header h2 {
+    color: var(--navy);
+    font-size: 25px;
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dashboard-grid,
+.stats-grid,
+.summary-grid,
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.stat-card,
+.summary-card,
+.dashboard-card {
+    background: white;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3,
+.summary-card h3 {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card p,
+.summary-card p,
+.stat-number {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.stat-card.blue {
+    border-top: 4px solid var(--blue);
+}
+
+.stat-card.green {
+    border-top: 4px solid var(--green);
+}
+
+.stat-card.orange {
+    border-top: 4px solid var(--saffron);
+}
+
+.stat-card.red {
+    border-top: 4px solid var(--red);
+}
+
+/* 11. CONTENT CARDS */
+.services-section {
+    padding: 65px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(24, 61, 94, 0.12);
+}
+
+.service-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 13px;
+}
+
+/* 12. TABLES – COMPLAINTS, USERS, WATER TEST HISTORY */
+.table-container,
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 13px;
+}
+
+thead {
+    background: var(--navy);
+    color: white;
+}
+
+th {
+    padding: 13px 14px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e8edf2;
+    color: #40566a;
+}
+
+tbody tr:hover {
+    background: #f3f8fc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 13. STATUS LABELS */
+.badge,
+.status,
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pending,
+.status-pending {
+    background: #fff3d9;
+    color: #91600a;
+}
+
+.resolved,
+.status-resolved,
+.completed {
+    background: #e0f5e9;
+    color: #176b42;
+}
+
+.in-progress,
+.status-progress {
+    background: #e5f0ff;
+    color: #175b9b;
+}
+
+.rejected,
+.status-rejected {
+    background: #fde8e8;
+    color: #a52c2c;
+}
+
+/* 14. ALERTS AND FLASH MESSAGES */
+.alert,
+.flash-message {
+    padding: 13px 16px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+
+.alert-success,
+.success {
+    color: #176b42;
+    background: #e4f5eb;
+    border-color: #bce5cb;
+}
+
+.alert-danger,
+.alert-error,
+.error {
+    color: #a52c2c;
+    background: #fdeaea;
+    border-color: #f3c4c4;
+}
+
+.alert-warning,
+.warning {
+    color: #865b0c;
+    background: #fff5dd;
+    border-color: #f0dfad;
+}
+
+.alert-info,
+.info {
+    color: #155b8e;
+    background: #e7f2fc;
+    border-color: #c8dfef;
+}
+
+/* 15. INFORMATION STRIP AND NOTICES */
+.information-strip {
+    background: #fff9e9;
+    border-bottom: 1px solid #f0dfad;
+    padding: 14px 0;
+}
+
+.information-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.info-title {
+    color: #875c05;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.information-content p {
+    color: #695a39;
+    font-size: 13px;
+}
+
+.notices-section {
+    padding: 55px 0;
+}
+
+.notice-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 5px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.notice-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.notice-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 16. WATER QUALITY SECTION */
+.water-section {
+    background: var(--blue-light);
+    padding: 60px 0;
+}
+
+.water-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.water-text {
+    max-width: 650px;
+}
+
+.water-text h2 {
+    color: var(--navy);
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.water-text p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.water-illustration {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    text-align: center;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.water-drop {
+    font-size: 55px;
+}
+
+/* 17. SECTION HEADINGS */
+.section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.section-heading .section-label {
+    color: var(--blue);
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 18. PROFILE AND DETAILS */
+.profile-card,
+.detail-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.profile-card h2,
+.detail-card h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+/* 19. ACTION LINKS */
+.action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-links a,
+.action-links button {
+    font-size: 12px;
+    padding: 7px 11px;
+    border-radius: 4px;
+}
+
+/* 20. FOOTER */
+.footer {
+    background: var(--navy-dark);
+    color: white;
+    padding-top: 40px;
+    margin-top: 35px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 35px;
+    padding-bottom: 30px;
+}
+
+.footer-brand h3,
+.footer-links h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.footer-brand p,
+.footer-links p,
+.footer-links a {
+    color: #c4d5e4;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-links a {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.footer-bottom {
+    background: #041b30;
+    text-align: center;
+    padding: 14px;
+    color: #c0d0df;
+    font-size: 11px;
+}
+
+/* 21. LANGUAGE SELECTOR */
+.language-selector,
+select[name="language"] {
+    padding: 7px 10px;
+    border: 1px solid #cbd6e0;
+    border-radius: 4px;
+    background: white;
+    color: var(--navy);
+    font-size: 12px;
+}
+
+/* 22. PAGINATION */
+.pagination {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.pagination a,
+.pagination span {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* 23. EMPTY STATES */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    border: 1px dashed #cbd6e0;
+    border-radius: var(--radius);
+    color: var(--muted);
+}
+
+/* 24. RESPONSIVE TABLETS */
+@media (max-width: 900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid,
+    .stats-grid,
+    .summary-grid,
+    .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-text h2 {
+        font-size: 31px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 25. RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+    }
+
+    .top-bar-content,
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .brand-text h1 {
+        font-size: 19px;
+    }
+
+    .brand-logo {
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav-content {
+        justify-content: flex-start;
+    }
+
+    .nav-item {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-content,
+    .water-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-text h2 {
+        font-size: 27px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .hero-water-icon {
+        margin-top: 20px;
+    }
+
+    .information-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .services-grid,
+    .dashboard-grid,
+    .stats-grid,
+    .summary-grid,
+    .analytics-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth-card,
+    .login-card,
+    .register-card,
+    .form-container,
+    .form-card {
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .water-illustration {
+        width: 100%;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .notice-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .footer-content {
+        gap: 22px;
+    }
+}

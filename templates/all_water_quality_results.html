@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Water Quality Results | Water Quality Reporting System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: #12365a;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 4px solid #168a9c;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: white;
+            color: #087e91;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #d5e5f2;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 14px;
+            border: 1px solid #66829b;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .back-link:hover {
+            background: #1d4a70;
+        }
+
+        /* Main container */
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 32px auto;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb a {
+            color: #087e91;
+            text-decoration: none;
+        }
+
+        /* Page heading */
+        .heading {
+            margin-bottom: 23px;
+        }
+
+        .heading h1 {
+            color: #12365a;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Summary */
+        .summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            border: 1px solid #dce5ee;
+            border-left: 4px solid #168a9c;
+            border-radius: 8px;
+            padding: 17px 20px;
+            margin-bottom: 22px;
+        }
+
+        .summary-icon {
+            width: 42px;
+            height: 42px;
+            background: #e8f4f7;
+            color: #087e91;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .summary-count {
+            color: #12365a;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Search */
+        .search-section {
+            margin-bottom: 24px;
+        }
+
+        .search-label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 13px 15px 13px 43px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+            color: #263445;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #168a9c;
+            box-shadow: 0 0 0 3px rgba(22, 138, 156, 0.12);
+        }
+
+        /* Results grid */
+        .section-title {
+            color: #12365a;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 19px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(18, 54, 90, 0.04);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(18, 54, 90, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 13px;
+        }
+
+        .card h3 {
+            color: #12365a;
+            font-size: 17px;
+            word-break: break-word;
+        }
+
+        /* Result status */
+        .result {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .safe {
+            background: #e3f5eb;
+            color: #187344;
+            border: 1px solid #c4e8d2;
+        }
+
+        .unsafe {
+            background: #fdeaea;
+            color: #a52b2b;
+            border: 1px solid #f3caca;
+        }
+
+        .other {
+            background: #fff3d9;
+            color: #8b5b00;
+            border: 1px solid #f0dfb8;
+        }
+
+        /* Measurements */
+        .measurement-heading {
+            color: #12365a;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 17px 0 10px;
+        }
+
+        .measurements {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .measurement {
+            background: #f3f7fa;
+            border: 1px solid #e5edf3;
+            padding: 12px;
+            border-radius: 7px;
+        }
+
+        .measurement small {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .measurement strong {
+            color: #12365a;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Source details */
+        .details {
+            border-top: 1px solid #e5edf3;
+            padding-top: 14px;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-weight: 600;
+            min-width: 100px;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            color: #334155;
+            overflow-wrap: anywhere;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .remarks {
+            background: #f5f8fb;
+            border-left: 3px solid #168a9c;
+            border-radius: 4px;
+            padding: 11px 12px;
+            margin-top: 13px;
+            font-size: 13px;
+        }
+
+        .remarks strong {
+            display: block;
+            color: #12365a;
+            margin-bottom: 4px;
+        }
+
+        .remarks p {
+            color: #526579;
+            overflow-wrap: anywhere;
+        }
+
+        /* Empty states */
+        .empty {
+            background: white;
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            padding: 35px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .empty h3 {
+            color: #12365a;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 40px;
+            border-top: 1px solid #dce5ee;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            header {
+                padding: 16px 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .brand h2 {
+                font-size: 16px;
+            }
+
+            .brand p {
+                font-size: 11px;
+            }
+
+            .container {
+                margin: 24px auto;
+            }
+
+            .heading h1 {
+                font-size: 22px;
+            }
+
+            .summary {
+                padding: 14px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .detail-row {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <a href="{{ url_for('home') }}" class="brand">
+
+            <div class="brand-icon">💧</div>
+
+            <div>
+                <h2>Water Quality Reporting System</h2>
+                <p>Village / Ward Public Water Services</p>
+            </div>
+
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Homepage
+        </a>
+
+    </header>
+
+    <!-- Main content -->
+    <main class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            / Water Quality Results
+        </div>
+
+        <section class="heading">
+
+            <h1>Latest Water Quality Results</h1>
+
+            <p>
+                View water quality test records submitted by registered water testing officers.
+            </p>
+
+        </section>
+
+        <!-- Total results -->
+        <section class="summary">
+
+            <div class="summary-icon">🧪</div>
+
+            <div>
+                <div class="summary-label">Total Water Quality Results</div>
+                <div class="summary-count">{{ tests|length }}</div>
+            </div>
+
+        </section>
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <label for="searchInput" class="search-label">
+                Search Water Quality Results
+            </label>
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search"
+                    placeholder="Search by source, village, ward or result..."
+                    aria-label="Search water quality results">
+
+            </div>
+
+        </section>
+
+        <!-- Results -->
+        {% if tests %}
+
+            <section>
+
+                <h2 class="section-title">Water Quality Test Records</h2>
+
+                <div class="grid" id="resultsGrid">
+
+                    {% for test in tests %}
+
+                        <article class="card result-card">
+
+                            <div class="card-top">
+
+                                <h3>{{ test.source_name }}</h3>
+
+                                {% if test.result == "Safe" %}
+
+                                    <span class="result safe">✓ Safe</span>
+
+                                {% elif test.result == "Unsafe" %}
+
+                                    <span class="result unsafe">⚠ Unsafe</span>
+
+                                {% else %}
+
+                                    <span class="result other">
+                                        {{ test.result }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <p class="measurement-heading">
+                                Water Quality Measurements
+                            </p>
+
+                            <div class="measurements">
+
+                                <div class="measurement">
+                                    <small>pH Value</small>
+                                    <strong>{{ test.ph_value }}</strong>
+                                </div>
+
+                                <div class="measurement">
+                                    <small>TDS</small>
+                                    <strong>{{ test.tds }}</strong>
+                                </div>
+
+                                <div class="measurement">
+                                    <small>Turbidity</small>
+                                    <strong>{{ test.turbidity }}</strong>
+                                </div>
+
+                                <div class="measurement">
+                                    <small>Chlorine</small>
+                                    <strong>{{ test.chlorine }}</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="details">
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Source Type:</span>
+                                    <span class="detail-value">
+                                        {{ test.source_type }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Village:</span>
+                                    <span class="detail-value">
+                                        {{ test.village_name }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Ward:</span>
+                                    <span class="detail-value">
+                                        {{ test.ward_name }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Location:</span>
+                                    <span class="detail-value">
+                                        {{ test.location }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <p class="muted">
+                                <strong>Tested By:</strong>
+                                {{ test.officer_name }}
+                            </p>
+
+                            <p class="muted">
+                                <strong>Test Date:</strong>
+                                {{ test.tested_at }}
+                            </p>
+
+                            {% if test.remarks %}
+
+                                <div class="remarks">
+                                    <strong>Remarks</strong>
+                                    <p>{{ test.remarks }}</p>
+                                </div>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+                <p id="noMatches" class="empty" hidden>
+                    No matching water quality results found.
+                </p>
+
+            </section>
+
+        {% else %}
+
+            <section class="empty">
+
+                <div class="empty-icon">🧪</div>
+
+                <h3>No Water Quality Results Available</h3>
+
+                <p>
+                    Water test records will appear here when officers submit them.
+                </p>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        Water Quality Reporting System | Village / Ward Public Water Services
+    </footer>
+
+    <!-- Search functionality -->
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const cards = document.querySelectorAll(".result-card");
+        const noMatches = document.getElementById("noMatches");
+
+        if (searchInput) {
+
+            searchInput.addEventListener("input", function () {
+
+                const searchText = this.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    const matches = card.textContent
+                        .toLowerCase()
+                        .includes(searchText);
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                if (noMatches) {
+                    noMatches.hidden = visibleCount !== 0;
+                }
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>

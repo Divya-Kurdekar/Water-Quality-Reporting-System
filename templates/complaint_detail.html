@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_language == 'kn' %}
+            ದೂರು ವಿವರಗಳು | Water Quality Reporting System
+        {% else %}
+            Complaint Details | Water Quality Reporting System
+        {% endif %}
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #263b50;
+        }
+
+        /* Header */
+        nav {
+            background: #12365a;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            border-bottom: 4px solid #168a9c;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #087e91;
+            border-radius: 9px;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .dashboard-link:hover {
+            text-decoration: underline;
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border: 1px solid #dce5ee;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+            color: #263b50;
+            outline: none;
+        }
+
+        .language-select:focus {
+            border-color: #168a9c;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1000px;
+            width: 92%;
+            margin: 32px auto 45px;
+        }
+
+        .page-heading {
+            margin-bottom: 23px;
+        }
+
+        .section-label {
+            color: #087e91;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            color: #12365a;
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #64788b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Back button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #087e91;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 22px;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #066575;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #dce5ee;
+            border-radius: 11px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(25, 55, 80, 0.05);
+        }
+
+        .card-heading {
+            color: #12365a;
+            font-size: 20px;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e8eef3;
+        }
+
+        /* Complaint details */
+        .details p {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 0;
+            padding: 13px 4px;
+            border-bottom: 1px solid #edf1f5;
+            color: #475b70;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .details p:last-child {
+            border-bottom: none;
+        }
+
+        .details strong {
+            color: #344b61;
+            min-width: 155px;
+            flex-shrink: 0;
+        }
+
+        /* Status badges */
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 5px;
+            background: #fff3d6;
+            color: #946200;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .status.Resolved {
+            background: #e3f5e9;
+            color: #217442;
+        }
+
+        .status.Rejected {
+            background: #fde8e8;
+            color: #a32e2e;
+        }
+
+        .status.Assigned,
+        .status.Testing,
+        .status.In-Progress {
+            background: #e5effb;
+            color: #245a91;
+        }
+
+        /* Uploaded photo */
+        .photo-section {
+            margin-top: 17px;
+            padding-top: 17px;
+            border-top: 1px solid #edf1f5;
+        }
+
+        .photo-section strong {
+            display: block;
+            color: #344b61;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .complaint-photo {
+            display: block;
+            max-width: 320px;
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            background: #f6f9fb;
+        }
+
+        /* Status history */
+        .history-item {
+            position: relative;
+            border-left: 3px solid #168a9c;
+            padding: 5px 0 20px 20px;
+            margin: 0 0 10px 7px;
+        }
+
+        .history-item:last-child {
+            padding-bottom: 4px;
+            margin-bottom: 0;
+        }
+
+        .history-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #168a9c;
+            border: 2px solid white;
+            box-shadow: 0 0 0 1px #168a9c;
+        }
+
+        .history-item h3 {
+            color: #12365a;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .history-item p {
+            margin: 8px 0;
+            color: #64788b;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .history-item strong {
+            color: #344b61;
+        }
+
+        /* Empty state */
+        .empty {
+            background: #f5f9fb;
+            border: 1px solid #dce8ed;
+            padding: 24px;
+            border-radius: 9px;
+            color: #52697d;
+            line-height: 1.7;
+        }
+
+        .empty h3 {
+            color: #12365a;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #12365a;
+            color: #dce7f0;
+            text-align: center;
+            padding: 20px 15px;
+            margin-top: 40px;
+            border-top: 3px solid #168a9c;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .brand {
+                font-size: 14px;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .card-heading {
+                font-size: 18px;
+            }
+
+            .details p {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .details strong {
+                min-width: unset;
+            }
+
+            .history-item {
+                padding-left: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="{{ url_for('citizen_dashboard') }}" class="brand">
+            <span class="brand-icon">💧</span>
+
+            <span>
+                {% if current_language == 'kn' %}
+                    ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ
+                {% else %}
+                    Water Quality Reporting System
+                {% endif %}
+            </span>
+        </a>
+
+        <div class="nav-right">
+
+            <a href="{{ url_for('citizen_dashboard') }}" class="dashboard-link">
+                {% if current_language == 'kn' %}
+                    ನನ್ನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+                {% else %}
+                    My Dashboard
+                {% endif %}
+            </a>
+
+            <select
+                class="language-select"
+                id="language"
+                aria-label="Select language"
+                data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+                onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+                {% for code, language in supported_languages.items() %}
+                    <option value="{{ code }}"
+                        {% if current_language == code %}selected{% endif %}>
+                        {{ language }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <div class="section-label">
+                {% if current_language == 'kn' %}
+                    ನಾಗರಿಕ ಸೇವೆಗಳು
+                {% else %}
+                    Citizen Services
+                {% endif %}
+            </div>
+
+            <h1>
+                {% if current_language == 'kn' %}
+                    ದೂರು ವಿವರಗಳು
+                {% else %}
+                    Complaint Details
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ನಿಮ್ಮ ದೂರಿನ ವಿವರಗಳು ಮತ್ತು ಪ್ರಗತಿಯ ಮಾಹಿತಿಯನ್ನು ಇಲ್ಲಿ ವೀಕ್ಷಿಸಿ.
+                {% else %}
+                    View your complaint information and track its progress here.
+                {% endif %}
+            </p>
+
+        </section>
+
+
+        <a href="{{ url_for('citizen_dashboard') }}" class="back-btn">
+            {% if current_language == 'kn' %}
+                ← ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ
+            {% else %}
+                ← Back to Dashboard
+            {% endif %}
+        </a>
+
+
+        <!-- Complaint Details -->
+
+        <section class="card">
+
+            <h2 class="card-heading">
+                {% if current_language == 'kn' %}
+                    ದೂರು ವಿವರಗಳು
+                {% else %}
+                    Complaint Information
+                {% endif %}
+            </h2>
+
+            <div class="details">
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ದೂರು ಸಂಖ್ಯೆ:
+                        {% else %}
+                            Complaint ID:
+                        {% endif %}
+                    </strong>
+
+                    <span>{{ complaint['complaint_number'] }}</span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ:
+                        {% else %}
+                            Issue Type:
+                        {% endif %}
+                    </strong>
+
+                    <span>{{ complaint['issue_type'] }}</span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಪ್ರಸ್ತುತ ಸ್ಥಿತಿ:
+                        {% else %}
+                            Current Status:
+                        {% endif %}
+                    </strong>
+
+                    <span class="status {{ complaint['status']|replace(' ', '-') }}">
+                        {% if current_language == 'kn' %}
+                            {% if complaint['status'] == 'Pending' %}
+                                ಬಾಕಿಯಿದೆ
+                            {% elif complaint['status'] == 'Assigned' %}
+                                ನಿಯೋಜಿಸಲಾಗಿದೆ
+                            {% elif complaint['status'] == 'Testing' %}
+                                ಪರೀಕ್ಷೆಯಲ್ಲಿದೆ
+                            {% elif complaint['status'] == 'In Progress' %}
+                                ಪ್ರಗತಿಯಲ್ಲಿದೆ
+                            {% elif complaint['status'] == 'Resolved' %}
+                                ಪರಿಹರಿಸಲಾಗಿದೆ
+                            {% elif complaint['status'] == 'Rejected' %}
+                                ತಿರಸ್ಕರಿಸಲಾಗಿದೆ
+                            {% else %}
+                                {{ complaint['status'] }}
+                            {% endif %}
+                        {% else %}
+                            {{ complaint['status'] }}
+                        {% endif %}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಗ್ರಾಮ:
+                        {% else %}
+                            Village:
+                        {% endif %}
+                    </strong>
+
+                    <span>
+                        {% if complaint['village_name'] %}
+                            {{ complaint['village_name'] }}
+                        {% else %}
+                            {% if current_language == 'kn' %}ಲಭ್ಯವಿಲ್ಲ{% else %}N/A{% endif %}
+                        {% endif %}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ವಾರ್ಡ್:
+                        {% else %}
+                            Ward:
+                        {% endif %}
+                    </strong>
+
+                    <span>
+                        {% if complaint['ward_name'] %}
+                            {{ complaint['ward_name'] }}
+                        {% else %}
+                            {% if current_language == 'kn' %}ಲಭ್ಯವಿಲ್ಲ{% else %}N/A{% endif %}
+                        {% endif %}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ನೀರಿನ ಮೂಲ:
+                        {% else %}
+                            Water Source:
+                        {% endif %}
+                    </strong>
+
+                    <span>
+                        {% if complaint['source_name'] %}
+                            {{ complaint['source_name'] }}
+                        {% else %}
+                            {% if current_language == 'kn' %}ಲಭ್ಯವಿಲ್ಲ{% else %}N/A{% endif %}
+                        {% endif %}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ನೀರಿನ ಮೂಲದ ಪ್ರಕಾರ:
+                        {% else %}
+                            Water Source Type:
+                        {% endif %}
+                    </strong>
+
+                    <span>
+                        {% if complaint['source_type'] %}
+                            {{ complaint['source_type'] }}
+                        {% else %}
+                            {% if current_language == 'kn' %}ಲಭ್ಯವಿಲ್ಲ{% else %}N/A{% endif %}
+                        {% endif %}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಸ್ಥಳ:
+                        {% else %}
+                            Location:
+                        {% endif %}
+                    </strong>
+
+                    <span>{{ complaint['location'] }}</span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ವಿವರಣೆ:
+                        {% else %}
+                            Description:
+                        {% endif %}
+                    </strong>
+
+                    <span>{{ complaint['description'] }}</span>
+                </p>
+
+                <p>
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಸಲ್ಲಿಸಿದ ದಿನಾಂಕ:
+                        {% else %}
+                            Submitted:
+                        {% endif %}
+                    </strong>
+
+                    <span>{{ complaint['created_at'] }}</span>
+                </p>
+
+            </div>
+
+            {% if complaint['photo_path'] %}
+
+                <div class="photo-section">
+
+                    <strong>
+                        {% if current_language == 'kn' %}
+                            ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಚಿತ್ರ:
+                        {% else %}
+                            Uploaded Photograph:
+                        {% endif %}
+                    </strong>
+
+                    <img
+                        src="{{ url_for('static', filename=complaint['photo_path']) }}"
+                        alt="Complaint photograph"
+                        class="complaint-photo"
+                    >
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Complaint Status History -->
+
+        <section class="card">
+
+            <h2 class="card-heading">
+                {% if current_language == 'kn' %}
+                    ದೂರು ಸ್ಥಿತಿಯ ಇತಿಹಾಸ
+                {% else %}
+                    Complaint Status History
+                {% endif %}
+            </h2>
+
+            {% if updates %}
+
+                {% for update in updates %}
+
+                    <div class="history-item">
+
+                        <h3>
+                            {% if current_language == 'kn' %}
+                                {% if update['status'] == 'Pending' %}
+                                    ಬಾಕಿಯಿದೆ
+                                {% elif update['status'] == 'Assigned' %}
+                                    ನಿಯೋಜಿಸಲಾಗಿದೆ
+                                {% elif update['status'] == 'Testing' %}
+                                    ಪರೀಕ್ಷೆಯಲ್ಲಿದೆ
+                                {% elif update['status'] == 'In Progress' %}
+                                    ಪ್ರಗತಿಯಲ್ಲಿದೆ
+                                {% elif update['status'] == 'Resolved' %}
+                                    ಪರಿಹರಿಸಲಾಗಿದೆ
+                                {% elif update['status'] == 'Rejected' %}
+                                    ತಿರಸ್ಕರಿಸಲಾಗಿದೆ
+                                {% else %}
+                                    {{ update['status'] }}
+                                {% endif %}
+                            {% else %}
+                                {{ update['status'] }}
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            <strong>
+                                {% if current_language == 'kn' %}
+                                    ನವೀಕರಿಸಿದವರು:
+                                {% else %}
+                                    Updated By:
+                                {% endif %}
+                            </strong>
+
+                            {{ update['officer_name'] }}
+                        </p>
+
+                        <p>
+                            <strong>
+                                {% if current_language == 'kn' %}
+                                    ದಿನಾಂಕ:
+                                {% else %}
+                                    Date:
+                                {% endif %}
+                            </strong>
+
+                            {{ update['updated_at'] }}
+                        </p>
+
+                        <p>
+                            <strong>
+                                {% if current_language == 'kn' %}
+                                    ಟಿಪ್ಪಣಿಗಳು:
+                                {% else %}
+                                    Remarks:
+                                {% endif %}
+                            </strong>
+
+                            {% if update['remarks'] %}
+                                {{ update['remarks'] }}
+                            {% else %}
+                                {% if current_language == 'kn' %}
+                                    ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳನ್ನು ನೀಡಲಾಗಿಲ್ಲ.
+                                {% else %}
+                                    No remarks provided.
+                                {% endif %}
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+
+                    <h3>
+                        {% if current_language == 'kn' %}
+                            ಇನ್ನೂ ಯಾವುದೇ ಸ್ಥಿತಿ ನವೀಕರಣಗಳಿಲ್ಲ
+                        {% else %}
+                            No Status Updates Yet
+                        {% endif %}
+                    </h3>
+
+                    <p>
+                        {% if current_language == 'kn' %}
+                            ನಿಮ್ಮ ದೂರನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.
+                            ಅಧಿಕಾರಿಗಳು ನಿಮ್ಮ ದೂರಿನ ಮೇಲೆ ಕ್ರಮ ಕೈಗೊಂಡಾಗ
+                            ಸ್ಥಿತಿ ನವೀಕರಣಗಳು ಮತ್ತು ಅಧಿಕಾರಿಗಳ ಟಿಪ್ಪಣಿಗಳು
+                            ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.
+                        {% else %}
+                            Your complaint has been submitted successfully.
+                            Status updates and officer remarks will appear
+                            here when the authority processes your complaint.
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        {% if current_language == 'kn' %}
+            © 2026 | ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ - ಗ್ರಾಮ / ವಾರ್ಡ್
+        {% else %}
+            © 2026 | Water Quality Reporting System in Village/Ward
+        {% endif %}
+    </footer>
+
+</body>
+</html>

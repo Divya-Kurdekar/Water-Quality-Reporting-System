@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_language == 'kn' %}
+            ನೀರಿನ ಮೂಲ ನಿರ್ವಹಣೆ | Water Quality Reporting System
+        {% else %}
+            Water Source Management | Water Quality Reporting System
+        {% endif %}
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: #12365a;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 4px solid #168a9c;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: white;
+            color: #087e91;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #d5e5f2;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 17px;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-right a:hover {
+            color: #8de0e5;
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border: 1px solid #dce5ee;
+            border-radius: 6px;
+            background: white;
+            color: #12365a;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Main container */
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 32px auto;
+        }
+
+        /* Page heading */
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #12365a;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb a {
+            color: #087e91;
+            text-decoration: none;
+        }
+
+        /* Flash messages */
+        .flash-message {
+            padding: 13px 16px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #e8f5f8;
+            border: 1px solid #b9dfe5;
+            color: #155e75;
+            font-size: 14px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 26px;
+            border: 1px solid #dce5ee;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(18, 54, 90, 0.04);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5edf3;
+        }
+
+        .card-heading h2 {
+            color: #12365a;
+            font-size: 19px;
+        }
+
+        .section-icon {
+            width: 35px;
+            height: 35px;
+            background: #e8f4f7;
+            color: #087e91;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* Form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            color: #263445;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #168a9c;
+            box-shadow: 0 0 0 3px rgba(22, 138, 156, 0.12);
+        }
+
+        .field input::placeholder {
+            color: #94a3b8;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .optional-note {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: normal;
+        }
+
+        /* Buttons */
+        .button-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 3px;
+        }
+
+        button {
+            background: #087e91;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #066575;
+        }
+
+        /* Table */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th,
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #e5edf3;
+            text-align: left;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #edf4f8;
+            color: #12365a;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #f8fbfd;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .source-name {
+            color: #12365a;
+            font-weight: 700;
+        }
+
+        .source-type {
+            display: inline-block;
+            margin-top: 4px;
+            color: #087e91;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .village-name {
+            display: block;
+            margin-top: 3px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: #64748b;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px 15px;
+            margin-top: 35px;
+            border-top: 1px solid #dce5ee;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 850px) {
+            header {
+                padding: 16px 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-right {
+                width: 100%;
+                gap: 14px;
+            }
+
+            .nav-right a {
+                font-size: 13px;
+            }
+
+            .language-select {
+                margin-left: auto;
+            }
+
+            .container {
+                width: 94%;
+                margin: 24px auto;
+            }
+
+            .heading h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .card-heading h2 {
+                font-size: 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .button-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="brand">
+
+            <div class="brand-icon">💧</div>
+
+            <div>
+                <h2>
+                    {% if current_language == 'kn' %}
+                        ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ
+                    {% else %}
+                        Water Quality Reporting System
+                    {% endif %}
+                </h2>
+
+                <p>
+                    {% if current_language == 'kn' %}
+                        ಗ್ರಾಮ / ವಾರ್ಡ್ ಸಾರ್ವಜನಿಕ ನೀರು ಸೇವೆಗಳು
+                    {% else %}
+                        Village / Ward Public Water Services
+                    {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+        <nav class="nav-right">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                {% if current_language == 'kn' %}
+                    ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+                {% else %}
+                    Dashboard
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                {% if current_language == 'kn' %}
+                    ಲಾಗ್ ಔಟ್
+                {% else %}
+                    Logout
+                {% endif %}
+            </a>
+
+            <select
+                class="language-select"
+                id="language"
+                aria-label="Select language"
+                data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+                onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+                {% for code, language in supported_languages.items() %}
+                    <option value="{{ code }}"
+                        {% if current_language == code %}selected{% endif %}>
+                        {{ language }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+        </nav>
+
+    </header>
+
+    <!-- Main content -->
+    <main class="container">
+
+        <section class="heading">
+
+            <div class="breadcrumb">
+                <a href="{{ url_for('admin_dashboard') }}">
+                    {% if current_language == 'kn' %}
+                        ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+                    {% else %}
+                        Dashboard
+                    {% endif %}
+                </a>
+                / 
+                {% if current_language == 'kn' %}
+                    ನೀರಿನ ಮೂಲ ನಿರ್ವಹಣೆ
+                {% else %}
+                    Water Source Management
+                {% endif %}
+            </div>
+
+            <h1>
+                {% if current_language == 'kn' %}
+                    ನೀರಿನ ಮೂಲ ನಿರ್ವಹಣೆ
+                {% else %}
+                    Water Source Management
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ಗ್ರಾಮದ ಮತ್ತು ವಾರ್ಡ್‌ನ ನೀರಿನ ಮೂಲಗಳನ್ನು ನೋಂದಾಯಿಸಿ, ವೀಕ್ಷಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.
+                {% else %}
+                    Register, view and manage village and ward water sources.
+                {% endif %}
+            </p>
+
+        </section>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        <!-- Register new water source -->
+        <section class="card">
+
+            <div class="card-heading">
+
+                <div class="section-icon">＋</div>
+
+                <h2>
+                    {% if current_language == 'kn' %}
+                        ಹೊಸ ನೀರಿನ ಮೂಲವನ್ನು ನೋಂದಾಯಿಸಿ
+                    {% else %}
+                        Register New Water Source
+                    {% endif %}
+                </h2>
+
+            </div>
+
+            <form method="POST" action="{{ url_for('create_water_source') }}">
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label for="village_name">
+                            {% if current_language == 'kn' %}
+                                ಗ್ರಾಮದ ಹೆಸರು
+                            {% else %}
+                                Village Name
+                            {% endif %}
+                        </label>
+
+                        <input
+                            type="text"
+                            id="village_name"
+                            name="village_name"
+                            placeholder="{% if current_language == 'kn' %}ಗ್ರಾಮದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ{% else %}Enter village name{% endif %}"
+                            required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="ward_name">
+                            {% if current_language == 'kn' %}
+                                ವಾರ್ಡ್ ಹೆಸರು / ಸಂಖ್ಯೆ
+                            {% else %}
+                                Ward Name / Number
+                            {% endif %}
+                        </label>
+
+                        <input
+                            type="text"
+                            id="ward_name"
+                            name="ward_name"
+                            placeholder="{% if current_language == 'kn' %}ವಾರ್ಡ್ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ{% else %}Enter ward name or number{% endif %}"
+                            required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="source_name">
+                            {% if current_language == 'kn' %}
+                                ನೀರಿನ ಮೂಲದ ಹೆಸರು
+                            {% else %}
+                                Water Source Name
+                            {% endif %}
+                        </label>
+
+                        <input
+                            type="text"
+                            id="source_name"
+                            name="source_name"
+                            placeholder="{% if current_language == 'kn' %}ಮೂಲದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ{% else %}Enter water source name{% endif %}"
+                            required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="source_type">
+                            {% if current_language == 'kn' %}
+                                ಮೂಲದ ಪ್ರಕಾರ
+                            {% else %}
+                                Source Type
+                            {% endif %}
+                        </label>
+
+                        <select id="source_type" name="source_type" required>
+
+                            <option value="">
+                                {% if current_language == 'kn' %}
+                                    ಮೂಲದ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                                {% else %}
+                                    Select source type
+                                {% endif %}
+                            </option>
+
+                            <option value="Public Tap">
+                                {% if current_language == 'kn' %}ಸಾರ್ವಜನಿಕ ನಳಿಕೆ{% else %}Public Tap{% endif %}
+                            </option>
+
+                            <option value="Borewell">
+                                {% if current_language == 'kn' %}ಬೋರ್‌ವೆಲ್{% else %}Borewell{% endif %}
+                            </option>
+
+                            <option value="Open Well">
+                                {% if current_language == 'kn' %}ತೆರೆದ ಬಾವಿ{% else %}Open Well{% endif %}
+                            </option>
+
+                            <option value="Water Tank">
+                                {% if current_language == 'kn' %}ನೀರಿನ ಟ್ಯಾಂಕ್{% else %}Water Tank{% endif %}
+                            </option>
+
+                            <option value="Hand Pump">
+                                {% if current_language == 'kn' %}ಕೈ ಪಂಪ್{% else %}Hand Pump{% endif %}
+                            </option>
+
+                            <option value="Other">
+                                {% if current_language == 'kn' %}ಇತರೆ{% else %}Other{% endif %}
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field full">
+
+                        <label for="location">
+                            {% if current_language == 'kn' %}
+                                ಸ್ಥಳ / ವಿಳಾಸ
+                            {% else %}
+                                Location / Address
+                            {% endif %}
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="{% if current_language == 'kn' %}ನೀರಿನ ಮೂಲದ ಸಂಪೂರ್ಣ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ{% else %}Enter complete location or address{% endif %}"
+                            required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="latitude">
+                            {% if current_language == 'kn' %}
+                                ಅಕ್ಷಾಂಶ
+                            {% else %}
+                                Latitude
+                            {% endif %}
+                            <span class="optional-note">
+                                ({% if current_language == 'kn' %}ಐಚ್ಛಿಕ{% else %}Optional{% endif %})
+                            </span>
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="latitude"
+                            name="latitude"
+                            placeholder="Example: 15.9200">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="longitude">
+                            {% if current_language == 'kn' %}
+                                ರೇಖಾಂಶ
+                            {% else %}
+                                Longitude
+                            {% endif %}
+                            <span class="optional-note">
+                                ({% if current_language == 'kn' %}ಐಚ್ಛಿಕ{% else %}Optional{% endif %})
+                            </span>
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="longitude"
+                            name="longitude"
+                            placeholder="Example: 75.6800">
+
+                    </div>
+
+                    <div class="full button-row">
+
+                        <button type="submit">
+                            {% if current_language == 'kn' %}
+                                ನೀರಿನ ಮೂಲವನ್ನು ನೋಂದಾಯಿಸಿ
+                            {% else %}
+                                Register Water Source
+                            {% endif %}
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Registered water sources -->
+        <section class="card">
+
+            <div class="card-heading">
+
+                <div class="section-icon">💧</div>
+
+                <h2>
+                    {% if current_language == 'kn' %}
+                        ನೋಂದಾಯಿತ ನೀರಿನ ಮೂಲಗಳು
+                    {% else %}
+                        Registered Water Sources
+                    {% endif %}
+                </h2>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+
+                            <th>
+                                {% if current_language == 'kn' %}
+                                    ಮೂಲದ ವಿವರಗಳು
+                                {% else %}
+                                    Source Details
+                                {% endif %}
+                            </th>
+
+                            <th>
+                                {% if current_language == 'kn' %}
+                                    ವಾರ್ಡ್
+                                {% else %}
+                                    Ward
+                                {% endif %}
+                            </th>
+
+                            <th>
+                                {% if current_language == 'kn' %}
+                                    ಸ್ಥಳ
+                                {% else %}
+                                    Location
+                                {% endif %}
+                            </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for source in sources %}
+
+                        <tr>
+
+                            <td>
+                                <span class="source-name">
+                                    {{ source['source_name'] }}
+                                </span>
+
+                                <br>
+
+                                <span class="source-type">
+                                    {{ source['source_type'] }}
+                                </span>
+
+                                <span class="village-name">
+                                    {{ source['village_name'] }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ source['ward_name'] }}
+                            </td>
+
+                            <td>
+                                {{ source['location'] }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="3" class="empty">
+
+                                {% if current_language == 'kn' %}
+                                    ಇನ್ನೂ ಯಾವುದೇ ನೀರಿನ ಮೂಲಗಳನ್ನು ನೋಂದಾಯಿಸಿಲ್ಲ.
+                                {% else %}
+                                    No water sources registered yet.
+                                {% endif %}
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        {% if current_language == 'kn' %}
+            ನೀರಿನ ಗುಣಮಟ್ಟ ವರದಿ ವ್ಯವಸ್ಥೆ | ಗ್ರಾಮ / ವಾರ್ಡ್ ಸಾರ್ವಜನಿಕ ನೀರು ಸೇವೆಗಳು
+        {% else %}
+            Water Quality Reporting System | Village / Ward Public Water Services
+        {% endif %}
+    </footer>
+
+</body>
+</html>

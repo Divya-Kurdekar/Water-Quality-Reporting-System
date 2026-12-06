@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_language|default('en') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ t('app_name') }} | {{ t('login') }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f6fa;
+            color: #26384a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: #14558a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Government-style top strip */
+        .top-strip {
+            height: 6px;
+            background: linear-gradient(
+                to right,
+                #e99b25 0 33.33%,
+                #ffffff 33.33% 66.66%,
+                #16834a 66.66% 100%
+            );
+        }
+
+        /* Header */
+        .header {
+            min-height: 88px;
+            background: #ffffff;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid #dce4ec;
+            box-shadow: 0 2px 5px rgba(15, 42, 75, 0.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            background: #eaf3fb;
+            border: 1px solid #d5e5f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            color: #123d65;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .brand p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .language select {
+            padding: 10px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #334155;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .language select:focus {
+            border-color: #14558a;
+        }
+
+        /* Main section */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1020px;
+            min-height: 550px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            background: #ffffff;
+            border: 1px solid #dce5ee;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(15, 42, 75, 0.08);
+        }
+
+        /* Left information panel */
+        .left-panel {
+            background: #123f69;
+            color: #ffffff;
+            padding: 55px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            margin-bottom: 27px;
+        }
+
+        .left-panel h1 {
+            font-size: 31px;
+            line-height: 1.35;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .left-panel p {
+            color: #e0ebf5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .features {
+            margin-top: 30px;
+            list-style: none;
+        }
+
+        .features li {
+            margin: 17px 0;
+            color: #f0f6fc;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-check {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        /* Right login panel */
+        .right-panel {
+            padding: 48px 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome {
+            margin-bottom: 26px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            color: #123d65;
+            margin-bottom: 9px;
+            font-weight: 700;
+        }
+
+        .welcome p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: #14558a;
+            background: #edf5fc;
+            border: 1px solid #dceaf6;
+            padding: 6px 11px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 15px;
+        }
+
+        /* Flash messages */
+        .flash-message {
+            padding: 12px 14px;
+            border-radius: 5px;
+            margin-bottom: 17px;
+            font-size: 13px;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+
+        .flash-message.success {
+            background: #eaf7ef;
+            color: #166534;
+            border-color: #c7e9d1;
+        }
+
+        .flash-message.error {
+            background: #fff0f0;
+            color: #991b1b;
+            border-color: #f5cccc;
+        }
+
+        /* Form */
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .field input {
+            width: 100%;
+            height: 47px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 0 13px;
+            font-size: 14px;
+            color: #26384a;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #94a3b8;
+        }
+
+        .field input:focus {
+            border-color: #17649b;
+            box-shadow: 0 0 0 3px rgba(23, 100, 155, 0.10);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: -8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 48px;
+            border: none;
+            border-radius: 5px;
+            background: #14558a;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover {
+            background: #0d3e68;
+        }
+
+        .login-button:focus-visible {
+            outline: 3px solid #91c5ed;
+            outline-offset: 3px;
+        }
+
+        /* Registration */
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Role selection */
+        .role-links {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 25px;
+            padding-top: 19px;
+        }
+
+        .role-links p {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .role-options {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .role-options a {
+            font-size: 12px;
+            border: 1px solid #cbd5e1;
+            padding: 9px 12px;
+            border-radius: 5px;
+            color: #164c7b;
+            background: #ffffff;
+            transition: 0.2s;
+        }
+
+        .role-options a:hover {
+            background: #edf5fc;
+            border-color: #14558a;
+            text-decoration: none;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            background: #ffffff;
+            border-top: 1px solid #dce4ec;
+            padding: 18px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* Tablet */
+        @media (max-width: 800px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .left-panel {
+                padding: 35px 32px;
+            }
+
+            .left-panel h1 {
+                font-size: 27px;
+            }
+
+            .left-icon {
+                margin-bottom: 18px;
+            }
+
+            .features {
+                margin-top: 15px;
+            }
+
+            .features li {
+                margin: 12px 0;
+            }
+
+            .right-panel {
+                padding: 38px 32px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .header {
+                padding: 13px 5%;
+                flex-wrap: wrap;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 23px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .brand p {
+                font-size: 11px;
+            }
+
+            .main-container {
+                padding: 22px 12px;
+            }
+
+            .left-panel {
+                padding: 30px 23px;
+            }
+
+            .left-panel h1 {
+                font-size: 24px;
+            }
+
+            .right-panel {
+                padding: 32px 22px;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
+            }
+
+            .role-options {
+                gap: 7px;
+            }
+
+            .role-options a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top-strip"></div>
+
+<header class="header">
+
+    <div class="brand">
+        <div class="brand-icon">💧</div>
+
+        <div>
+            <h2>{{ t('app_name') }}</h2>
+            <p>{{ t('portal_title') }}</p>
+        </div>
+    </div>
+
+    <div class="language">
+        <select
+            id="language"
+            aria-label="{{ t('select_language_label') }}"
+            data-url="{{ url_for('language.set_language', language='__LANG__') }}"
+            onchange="window.location.href=this.dataset.url.replace('__LANG__', this.value)">
+
+            {% for code, language in supported_languages.items() %}
+                <option value="{{ code }}"
+                    {% if current_language == code %}selected{% endif %}>
+                    {{ language }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+</header>
+
+<main class="main-container">
+
+    <div class="login-wrapper">
+
+        <!-- Left information panel -->
+        <section class="left-panel">
+
+            <div class="left-icon">💧</div>
+
+            <h1>
+                {{ t('safe_water') }}<br>
+                {{ t('healthy_communities') }}
+            </h1>
+
+            <p>
+                {{ t('hero_description') }}
+            </p>
+
+            <ul class="features">
+                <li>
+                    <span class="feature-check">✓</span>
+                    {{ t('report_water_problems') }}
+                </li>
+
+                <li>
+                    <span class="feature-check">✓</span>
+                    {{ t('track_complaints') }}
+                </li>
+
+                <li>
+                    <span class="feature-check">✓</span>
+                    {{ t('water_quality_monitoring') }}
+                </li>
+
+                <li>
+                    <span class="feature-check">✓</span>
+                    {{ t('authority_management') }}
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- Login form -->
+        <section class="right-panel">
+
+            <div class="welcome">
+
+                <span class="section-label">
+                    PUBLIC WATER SERVICES PORTAL
+                </span>
+
+                <h2>{{ t('welcome') }}!</h2>
+
+                <p>{{ t('choose_account') }}</p>
+
+            </div>
+
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <input type="hidden"
+                       name="role"
+                       value="{{ selected_role }}">
+
+                <div class="field">
+
+                    <label for="email">
+                        {{ t('email_address') }}
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="{{ t('email_address') }}"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="password">
+                        {{ t('password') }}
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="{{ t('password') }}"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+                <!-- Forgot Password: Citizens only -->
+                {% if selected_role == 'citizen' %}
+
+                    <div class="forgot-password">
+
+                        <a href="{{ url_for('forgot_password') }}">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {{ t('login') }}
+                </button>
+
+            </form>
+
+            <!-- Citizen registration -->
+            <div class="register-link">
+
+                {{ t('new_citizen') }}
+
+                <a href="{{ url_for('register') }}">
+                    {{ t('create_account') }}
+                </a>
+
+            </div>
+
+            <!-- Role selection -->
+            <div class="role-links">
+
+                <p>{{ t('choose_account') }}</p>
+
+                <div class="role-options">
+
+                    <a href="{{ url_for('login', role='citizen') }}">
+                        {{ t('citizen_login') }}
+                    </a>
+
+                    <a href="{{ url_for('login', role='admin') }}">
+                        {{ t('admin_login') }}
+                    </a>
+
+                    <a href="{{ url_for('login', role='officer') }}">
+                        {{ t('officer_login') }}
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Back to homepage -->
+            <a href="{{ url_for('home') }}" class="back-home">
+                ← {{ t('back_home') }}
+            </a>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 {{ t('app_name') }} | {{ t('system_name') }}
+</footer>
+
+</body>
+</html>

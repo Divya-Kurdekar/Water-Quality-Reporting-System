@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Water Quality Reporting System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #07549b;
+            color: white;
+            padding: 20px 7%;
+        }
+
+        header h2 {
+            font-size: 21px;
+        }
+
+        header p {
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 18px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            color: #07549b;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #07549b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #07549b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #063d72;
+        }
+
+        .alert {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .security-section {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 7px;
+        }
+
+        .security-section h3 {
+            color: #07549b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .security-section p {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .security-link {
+            display: inline-block;
+            color: #07549b;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .security-link:hover {
+            text-decoration: underline;
+        }
+
+        .links {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .links a {
+            color: #07549b;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #07549b;
+            color: white;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .profile-card {
+                padding: 22px 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Water Quality Reporting System</h2>
+        <p>Village / Ward Public Service Portal</p>
+    </header>
+
+    <main class="container">
+
+        <section class="profile-card">
+
+            <h1>My Profile</h1>
+
+            <p class="description">
+                View and update your citizen account information.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('profile') }}">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        value="{{ user.full_name }}"
+                        minlength="3"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ user.email }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ user.phone }}"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        minlength="10"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Update Profile
+                </button>
+
+            </form>
+
+            <!-- Security Question Setup -->
+
+            <div class="security-section">
+
+                <h3>Account Security</h3>
+
+                <p>
+                    Set a security question to recover your password
+                    if you forget it. You can also change your existing
+                    security question here.
+                </p>
+
+                <a
+                    href="{{ url_for('setup_security_question') }}"
+                    class="security-link"
+                >
+                    Set / Change Security Question →
+                </a>
+
+            </div>
+
+            <div class="links">
+
+                <a href="{{ url_for('citizen_dashboard') }}">
+                    ← Back to Dashboard
+                </a>
+
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Water Quality Reporting System | Village / Ward
+    </footer>
+
+</body>
+</html>

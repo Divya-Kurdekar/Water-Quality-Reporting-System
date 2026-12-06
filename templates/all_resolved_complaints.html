@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resolved Complaints | Water Quality Reporting System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: #12365a;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 4px solid #168a9c;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: white;
+            color: #087e91;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #d5e5f2;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 14px;
+            border: 1px solid #66829b;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .back-link:hover {
+            background: #1d4a70;
+        }
+
+        /* Main container */
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 32px auto;
+        }
+
+        /* Page heading */
+        .breadcrumb {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb a {
+            color: #087e91;
+            text-decoration: none;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            color: #12365a;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .intro {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Summary */
+        .summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            border: 1px solid #dce5ee;
+            border-left: 4px solid #168a9c;
+            border-radius: 8px;
+            padding: 17px 20px;
+            margin-bottom: 22px;
+        }
+
+        .summary-icon {
+            width: 42px;
+            height: 42px;
+            background: #e8f4f7;
+            color: #087e91;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .summary-count {
+            color: #12365a;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Search */
+        .search-section {
+            margin-bottom: 22px;
+        }
+
+        .search-label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 13px 15px 13px 43px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+            color: #263445;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #168a9c;
+            box-shadow: 0 0 0 3px rgba(22, 138, 156, 0.12);
+        }
+
+        /* Complaint cards */
+        .section-title {
+            color: #12365a;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 19px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(18, 54, 90, 0.04);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(18, 54, 90, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card h3 {
+            color: #12365a;
+            font-size: 17px;
+            word-break: break-word;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #e3f5eb;
+            color: #187344;
+            border: 1px solid #c4e8d2;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .issue-name {
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            border-top: 1px solid #e5edf3;
+            padding-top: 13px;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-weight: 600;
+            min-width: 105px;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            color: #334155;
+            overflow-wrap: anywhere;
+        }
+
+        .remarks {
+            background: #f5f8fb;
+            border-left: 3px solid #168a9c;
+            border-radius: 4px;
+            padding: 12px;
+            margin-top: 13px;
+            font-size: 13px;
+        }
+
+        .remarks strong {
+            display: block;
+            color: #12365a;
+            margin-bottom: 4px;
+        }
+
+        .remarks p {
+            color: #526579;
+            overflow-wrap: anywhere;
+        }
+
+        /* Details button */
+        .details-link {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 10px 15px;
+            background: #087e91;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .details-link:hover {
+            background: #066575;
+        }
+
+        /* Empty states */
+        .empty {
+            background: white;
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            padding: 35px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .empty h3 {
+            color: #12365a;
+            margin-bottom: 7px;
+            font-size: 18px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 40px;
+            border-top: 1px solid #dce5ee;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            header {
+                padding: 16px 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .brand h2 {
+                font-size: 16px;
+            }
+
+            .brand p {
+                font-size: 11px;
+            }
+
+            .container {
+                margin: 24px auto;
+            }
+
+            .heading h1 {
+                font-size: 22px;
+            }
+
+            .summary {
+                padding: 14px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .detail-row {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <a href="{{ url_for('home') }}" class="brand">
+
+            <div class="brand-icon">💧</div>
+
+            <div>
+                <h2>Water Quality Reporting System</h2>
+                <p>Village / Ward Public Water Services</p>
+            </div>
+
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Homepage
+        </a>
+
+    </header>
+
+    <!-- Main content -->
+    <main class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            / Resolved Complaints
+        </div>
+
+        <section class="heading">
+
+            <h1>Resolved Water Complaints</h1>
+
+            <p class="intro">
+                View water-related complaints that have been resolved by the assigned officers.
+            </p>
+
+        </section>
+
+        <!-- Resolved complaint count -->
+        <section class="summary">
+
+            <div class="summary-icon">✓</div>
+
+            <div>
+                <div class="summary-label">Total Resolved Complaints</div>
+                <div class="summary-count">{{ complaints|length }}</div>
+            </div>
+
+        </section>
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <label for="searchInput" class="search-label">
+                Search Resolved Complaints
+            </label>
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search"
+                    placeholder="Search by complaint number, issue, village, ward or source..."
+                    aria-label="Search resolved complaints">
+
+            </div>
+
+        </section>
+
+        <!-- Complaint list -->
+        {% if complaints %}
+
+            <section>
+
+                <h2 class="section-title">Resolved Complaint Records</h2>
+
+                <div class="grid" id="complaintsGrid">
+
+                    {% for complaint in complaints %}
+
+                        <article class="card complaint-card">
+
+                            <div class="card-top">
+
+                                <h3>{{ complaint.complaint_number }}</h3>
+
+                                <span class="status">✓ Resolved</span>
+
+                            </div>
+
+                            <p class="issue-name">
+                                {{ complaint.issue_type }}
+                            </p>
+
+                            <div class="details">
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Village:</span>
+                                    <span class="detail-value">
+                                        {{ complaint.village_name }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Ward:</span>
+                                    <span class="detail-value">
+                                        {{ complaint.ward_name }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Water Source:</span>
+                                    <span class="detail-value">
+                                        {{ complaint.source_name or "Not specified" }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Location:</span>
+                                    <span class="detail-value">
+                                        {{ complaint.location }}
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Resolved On:</span>
+                                    <span class="detail-value">
+                                        {{ complaint.resolved_at }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="remarks">
+
+                                <strong>Resolution Remarks</strong>
+
+                                <p>
+                                    {{ complaint.resolution_remarks or "No remarks provided." }}
+                                </p>
+
+                            </div>
+
+                            <a
+                                class="details-link"
+                                href="{{ url_for('public_resolution_detail', complaint_id=complaint.id) }}">
+                                View Resolution Details →
+                            </a>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+                <p id="noMatches" class="empty" hidden>
+                    No matching resolved complaints found.
+                </p>
+
+            </section>
+
+        {% else %}
+
+            <section class="empty">
+
+                <div class="empty-icon">📋</div>
+
+                <h3>No Resolved Complaints Available</h3>
+
+                <p>
+                    Resolved complaints will appear here after officers close complaints.
+                </p>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        Water Quality Reporting System | Village / Ward Public Water Services
+    </footer>
+
+    <!-- Search functionality -->
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const cards = document.querySelectorAll(".complaint-card");
+        const noMatches = document.getElementById("noMatches");
+
+        if (searchInput) {
+
+            searchInput.addEventListener("input", function () {
+
+                const searchText = this.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    const matches = card.textContent
+                        .toLowerCase()
+                        .includes(searchText);
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                if (noMatches) {
+                    noMatches.hidden = visibleCount !== 0;
+                }
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>
