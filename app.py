@@ -84,56 +84,57 @@ initialize_database()
 # 2. DATABASE MIGRATION
 # ==========================================
 
-def add_assignment_column():
+# ==========================================
+# 2. DATABASE SCHEMA CHECK
+# ==========================================
 
-    """Add missing complaint columns without deleting existing data."""
+def add_assignment_column():
+    """
+    The required complaint columns were already
+    migrated from SQLite to Neon PostgreSQL.
+
+    Do not recreate or alter migrated tables here.
+    """
 
     connection = get_db_connection()
 
     try:
+        columns = connection.execute("""
+            SELECT column_name
+            FROM information_schema.columns
+            WHERE table_schema = 'public'
+              AND table_name = 'complaints'
+        """).fetchall()
 
-        columns = {
-            row["name"]
-            for row in connection.execute(
-                "PRAGMA table_info(complaints)"
-            ).fetchall()
+        existing_columns = {
+            row["column_name"] for row in columns
         }
 
-        if "assigned_to" not in columns:
-
-            connection.execute("""
-                ALTER TABLE complaints
-                ADD COLUMN assigned_to INTEGER
-                REFERENCES users(id)
-            """)
-
-            print("Added assigned_to column.")
-
-        location_columns = {
-            "district_name": "TEXT",
-            "district_code": "TEXT",
-            "taluk_name": "TEXT",
-            "subdistrict_code": "TEXT"
+        required_columns = {
+            "assigned_to",
+            "district_name",
+            "district_code",
+            "taluk_name",
+            "subdistrict_code"
         }
 
-        for column_name, column_type in location_columns.items():
+        missing_columns = required_columns - existing_columns
 
-            if column_name not in columns:
+        if missing_columns:
+            raise RuntimeError(
+                "Missing complaint columns in Neon: "
+                + ", ".join(sorted(missing_columns))
+            )
 
-                connection.execute(
-                    f"ALTER TABLE complaints ADD COLUMN {column_name} {column_type}"
-                )
-
-                print(f"Added {column_name} column to complaints.")
-
-        connection.commit()
+        print("PostgreSQL complaint schema verified.")
 
     finally:
-
         connection.close()
 
 
 add_assignment_column()
+
+
 
 
 # ==========================================
@@ -1735,7 +1736,7 @@ def karnataka_districts_api():
             """
             SELECT district_code, district_name
             FROM karnataka_districts
-            ORDER BY district_name COLLATE NOCASE
+            ORDER BY LOWER(district_name)
             """
         ).fetchall()
 
@@ -1789,7 +1790,7 @@ def karnataka_taluks_api(district_code):
             SELECT subdistrict_code, subdistrict_name
             FROM karnataka_taluks
             WHERE CAST(district_code AS TEXT) = ?
-            ORDER BY subdistrict_name COLLATE NOCASE
+            ORDER BY LOWER(subdistrict_name)
             """,
             (str(district_code),)
         ).fetchall()
@@ -1849,7 +1850,7 @@ def karnataka_villages_api(subdistrict_code):
                 village_name
             FROM karnataka_villages
             WHERE CAST(subdistrict_code AS TEXT) = ?
-            ORDER BY village_name COLLATE NOCASE
+            ORDER BY LOWER(village_name)
             """,
             (str(subdistrict_code),)
         ).fetchall()
