@@ -1,9 +1,11 @@
 
 import sqlite3
 import os
+import csv
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_PATH = os.path.join(BASE_DIR, "database.db")
+LOCATION_DATA_DIR = os.path.join(BASE_DIR, "location_data")
 
 
 # ==========================================
@@ -49,7 +51,299 @@ def add_column_if_missing(
 
 
 # ==========================================
-# 3. DATABASE INITIALIZATION
+# 3. CSV HELPER FUNCTIONS
+# ==========================================
+
+def clean_value(value):
+
+    if value is None:
+        return ""
+
+    return str(value).strip()
+
+
+def read_location_csv(filename):
+
+    file_path = os.path.join(LOCATION_DATA_DIR, filename)
+
+    if not os.path.exists(file_path):
+
+        print("Location CSV file not found:", file_path)
+
+        return []
+
+    try:
+
+        with open(
+            file_path,
+            "r",
+            encoding="utf-8-sig",
+            errors="replace",
+            newline=""
+        ) as file:
+
+            first_line = file.readline()
+
+            file.seek(0)
+
+            if first_line.count("\t") > first_line.count(","):
+                delimiter = "\t"
+            else:
+                delimiter = ","
+
+            reader = csv.DictReader(
+                file,
+                delimiter=delimiter
+            )
+
+            rows = []
+
+            for row in reader:
+
+                cleaned_row = {}
+
+                for key, value in row.items():
+
+                    if key is not None:
+                        cleaned_row[key.strip()] = clean_value(value)
+
+                rows.append(cleaned_row)
+
+            print(
+                f"Read {len(rows)} records from {filename}"
+            )
+
+            return rows
+
+    except (OSError, csv.Error) as error:
+
+        print(
+            f"Error reading {filename}:",
+            error
+        )
+
+        return []
+
+
+# ==========================================
+# 4. IMPORT KARNATAKA DISTRICTS
+# ==========================================
+
+def import_karnataka_districts(cursor):
+
+    rows = read_location_csv("district.csv")
+
+    imported = 0
+    updated = 0
+
+    for row in rows:
+
+        state_code = clean_value(
+            row.get("state_code")
+        )
+
+        if state_code != "29":
+            continue
+
+        district_code = clean_value(
+            row.get("district_code")
+        )
+
+        district_name = clean_value(
+            row.get("district_name_english")
+        )
+
+        if not district_code or not district_name:
+            continue
+
+        cursor.execute("""
+            INSERT INTO karnataka_districts (
+                district_code,
+                district_name,
+                state_code
+            )
+            VALUES (?, ?, ?)
+
+            ON CONFLICT(district_code)
+            DO UPDATE SET
+                district_name = excluded.district_name,
+                state_code = excluded.state_code
+        """, (
+            district_code,
+            district_name,
+            state_code
+        ))
+
+        if cursor.rowcount:
+            updated += 1
+
+    print(
+        f"Karnataka district records processed: {updated}"
+    )
+
+
+# ==========================================
+# 5. IMPORT KARNATAKA TALUKS
+# ==========================================
+
+def import_karnataka_taluks(cursor):
+
+    rows = read_location_csv("sub-district.csv")
+
+    processed = 0
+
+    for row in rows:
+
+        state_code = clean_value(
+            row.get("state_code")
+        )
+
+        if state_code != "29":
+            continue
+
+        district_code = clean_value(
+            row.get("district_code")
+        )
+
+        district_name = clean_value(
+            row.get("district_name_english")
+        )
+
+        subdistrict_code = clean_value(
+            row.get("subdistrict_code")
+        )
+
+        subdistrict_name = clean_value(
+            row.get("subdistrict_name_english")
+        )
+
+        if not all([
+            district_code,
+            district_name,
+            subdistrict_code,
+            subdistrict_name
+        ]):
+            continue
+
+        cursor.execute("""
+            INSERT INTO karnataka_taluks (
+                subdistrict_code,
+                subdistrict_name,
+                district_code,
+                district_name
+            )
+            VALUES (?, ?, ?, ?)
+
+            ON CONFLICT(subdistrict_code)
+            DO UPDATE SET
+                subdistrict_name = excluded.subdistrict_name,
+                district_code = excluded.district_code,
+                district_name = excluded.district_name
+        """, (
+            subdistrict_code,
+            subdistrict_name,
+            district_code,
+            district_name
+        ))
+
+        processed += 1
+
+    print(
+        f"Karnataka taluk records processed: {processed}"
+    )
+
+
+# ==========================================
+# 6. IMPORT KARNATAKA VILLAGES
+# ==========================================
+
+def import_karnataka_villages(cursor):
+
+    rows = read_location_csv("karnataka_villages.csv")
+
+    processed = 0
+
+    for row in rows:
+
+        state_name = clean_value(
+            row.get("State")
+        )
+
+        if state_name.lower() != "karnataka":
+            continue
+
+        district_name = clean_value(
+            row.get("District")
+        )
+
+        district_code = clean_value(
+            row.get("District Code")
+        )
+
+        subdistrict_name = clean_value(
+            row.get("Mandal")
+        )
+
+        subdistrict_code = clean_value(
+            row.get("Mandal Code")
+        )
+
+        village_name = clean_value(
+            row.get("Village")
+        )
+
+        village_code = clean_value(
+            row.get("Village Code")
+        )
+
+        if not all([
+            district_name,
+            district_code,
+            subdistrict_name,
+            subdistrict_code,
+            village_name,
+            village_code
+        ]):
+            continue
+
+        cursor.execute("""
+            INSERT INTO karnataka_villages (
+                village_lgd_code,
+                village_name,
+                district_code,
+                district_name,
+                subdistrict_code,
+                subdistrict_name,
+                state_code,
+                state_name
+            )
+            VALUES (?, ?, ?, ?, ?, ?, '29', 'Karnataka')
+
+            ON CONFLICT(village_lgd_code)
+            DO UPDATE SET
+                village_name = excluded.village_name,
+                district_code = excluded.district_code,
+                district_name = excluded.district_name,
+                subdistrict_code = excluded.subdistrict_code,
+                subdistrict_name = excluded.subdistrict_name
+        """, (
+            village_code,
+            village_name,
+            district_code,
+            district_name,
+            subdistrict_code,
+            subdistrict_name
+        ))
+
+        processed += 1
+
+    print(
+        f"Karnataka village records processed: {processed}"
+    )
+
+
+# ==========================================
+# 7. DATABASE INITIALIZATION
 # ==========================================
 
 def initialize_database():
@@ -75,10 +369,6 @@ def initialize_database():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
-
-        # --------------------------------------
-        # SECURITY QUESTION FIELDS
-        # --------------------------------------
 
         add_column_if_missing(
             cursor, "users", "security_question", "TEXT"
@@ -120,10 +410,6 @@ def initialize_database():
                 FOREIGN KEY (ward_id) REFERENCES wards(id)
             )
         """)
-
-        # --------------------------------------
-        # QR-BASED WATER SOURCE FIELDS
-        # --------------------------------------
 
         add_column_if_missing(
             cursor, "water_sources", "village_name", "TEXT"
@@ -175,10 +461,6 @@ def initialize_database():
                 FOREIGN KEY (source_id) REFERENCES water_sources(id)
             )
         """)
-
-        # --------------------------------------
-        # COMPLAINT REPORTING FIELDS
-        # --------------------------------------
 
         add_column_if_missing(
             cursor, "complaints", "village_name", "TEXT"
@@ -376,32 +658,54 @@ def initialize_database():
         """)
 
         # --------------------------------------
+        # KARNATAKA DISTRICTS MASTER TABLE
+        # --------------------------------------
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS karnataka_districts (
+                district_code TEXT PRIMARY KEY,
+                district_name TEXT NOT NULL,
+                state_code TEXT
+            )
+        """)
+
+        # --------------------------------------
+        # KARNATAKA TALUKS MASTER TABLE
+        # --------------------------------------
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS karnataka_taluks (
+                subdistrict_code TEXT PRIMARY KEY,
+                district_code TEXT NOT NULL,
+                subdistrict_name TEXT NOT NULL,
+                district_name TEXT
+            )
+        """)
+
+        # Older databases may not have district_name.
+        add_column_if_missing(
+            cursor,
+            "karnataka_taluks",
+            "district_name",
+            "TEXT"
+        )
+
+        # --------------------------------------
         # KARNATAKA VILLAGES MASTER TABLE
         # --------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS karnataka_villages (
-
                 village_id INTEGER PRIMARY KEY AUTOINCREMENT,
-
                 village_lgd_code TEXT UNIQUE,
-
                 village_name TEXT NOT NULL,
-
                 district_code TEXT NOT NULL,
-
                 district_name TEXT NOT NULL,
-
                 subdistrict_code TEXT NOT NULL,
-
                 subdistrict_name TEXT NOT NULL,
-
                 state_code TEXT DEFAULT '29',
-
                 state_name TEXT DEFAULT 'Karnataka',
-
                 imported_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-
             )
         """)
 
@@ -423,6 +727,16 @@ def initialize_database():
             CREATE INDEX IF NOT EXISTS idx_villages_name
             ON karnataka_villages(village_name)
         """)
+
+        # --------------------------------------
+        # IMPORT KARNATAKA LOCATION DATA
+        # --------------------------------------
+
+        import_karnataka_districts(cursor)
+
+        import_karnataka_taluks(cursor)
+
+        import_karnataka_villages(cursor)
 
         # --------------------------------------
         # SIMULATED SMS HISTORY TABLE
@@ -528,12 +842,30 @@ def initialize_database():
 
         connection.commit()
 
+        # --------------------------------------
+        # DISPLAY LOCATION RECORD COUNTS
+        # --------------------------------------
+
+        for table in [
+            "karnataka_districts",
+            "karnataka_taluks",
+            "karnataka_villages"
+        ]:
+
+            result = cursor.execute(
+                f"SELECT COUNT(*) FROM {table}"
+            ).fetchone()
+
+            print(
+                f"{table}: {result[0]} records"
+            )
+
         print("Database initialized successfully!")
         print("Existing database tables and records are preserved.")
         print("Citizen notification table is ready.")
         print("Automatic resolution notification trigger is ready.")
         print("Simulated SMS history table is ready.")
-        print("Karnataka villages master table is ready.")
+        print("Karnataka location data is ready.")
         print("Database location:", DATABASE_PATH)
 
     except sqlite3.Error as error:
@@ -550,7 +882,7 @@ def initialize_database():
 
 
 # ==========================================
-# 4. RUN DATABASE
+# 8. RUN DATABASE
 # ==========================================
 
 if __name__ == "__main__":
